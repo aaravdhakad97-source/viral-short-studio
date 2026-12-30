@@ -57,7 +57,7 @@ async function speakAll(pairs, jobsFile, channel) {
     });
   } else {
     const model = process.env.PIPER_MODEL || join(root, 'studio', 'voices', channel.piperVoice + '.onnx');
-    await run(process.env.PYTHON || 'python3', [join(root, 'studio', 'voice_piper.py'), model, jobsFile], { timeout: 300000 });
+    await run(process.env.PYTHON || 'python3', [join(root, 'studio', 'voice_piper.py'), model, jobsFile, String(channel.piperLengthScale)], { timeout: 300000 });
   }
 }
 
