@@ -1,0 +1,39 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { validatePlan, chunkWords, timeChunks, wrapLines, captionSize } from '../studio/plan.mjs';
+
+const scene = (say, show = 'Big text') => ({ say, show });
+
+test('a good plan passes and keeps its scenes', () => {
+  const plan = validatePlan({ title: 'Stop Telling AI Your Secrets', scenes: [scene('One.'), scene('Two.'), scene('Three.')] });
+  assert.equal(plan.scenes.length, 3);
+  assert.equal(plan.paletteStart, 0);
+});
+
+test('plans that would break the Short are refused', () => {
+  assert.throws(() => validatePlan({ title: '', scenes: [] }), /title/);
+  assert.throws(() => validatePlan({ title: 'a<b>', scenes: [scene('x'), scene('y'), scene('z')] }), /title/);
+  assert.throws(() => validatePlan({ title: 'ok', scenes: [scene('x'), scene('y')] }), /3 to 12 scenes/);
+  assert.throws(() => validatePlan({ title: 'ok', scenes: [scene('x'), scene('y'), scene('z', 'x'.repeat(49))] }), /on-screen text/);
+  const long = Array(60).fill('word').join(' ');
+  assert.throws(() => validatePlan({ title: 'ok', scenes: [scene(long), scene(long), scene(long)] }), /170/);
+});
+
+test('captions stay short enough for the screen', () => {
+  const chunks = chunkWords('Some companies have people review conversations to improve quality.');
+  for (const c of chunks) assert.ok(c.split(' ').length <= 3);
+  assert.ok(chunks.includes('people review') || chunks.every(c => c.length <= 24));
+  for (const c of chunks) assert.ok(captionSize(c) * c.length * 0.56 <= 1000 || captionSize(c) === 48);
+});
+
+test('caption timing covers the whole narration in order', () => {
+  const timed = timeChunks(['one two', 'three', 'four five six'], 3);
+  assert.equal(timed[0].start, 0);
+  for (let i = 1; i < timed.length; i++) assert.ok(Math.abs(timed[i].start - timed[i - 1].end) < 1e-9);
+  assert.equal(timed.at(-1).end, 3.25);
+});
+
+test('headings wrap into at most 4 lines', () => {
+  assert.deepEqual(wrapLines('STOP telling AI your secrets', 13), ['STOP telling', 'AI your', 'secrets']);
+  assert.ok(wrapLines(Array(30).fill('word').join(' '), 10).length <= 4);
+});

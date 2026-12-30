@@ -1,0 +1,23 @@
+# Scriptwriter
+
+**Goal:** a 30 to 50 second script that keeps people watching to the end, so YouTube shows it to more people.
+
+Write `episodes/<id>/plan.json` (the Video Maker's input):
+
+```json
+{
+  "title": "draft title", "description": "draft", "tags": [],
+  "trend": "one line from the brief's evidence",
+  "paletteStart": 0,
+  "scenes": [ { "show": "on-screen text, max 48 characters", "say": "what the voice says" } ]
+}
+```
+
+Rules:
+- 5 to 8 scenes, 90 to 140 words of narration in total (the renderer refuses over 170 or over 58 seconds).
+- Scene 1 is the hook. Scene 2 pays it off right away: no intros, no "hey guys".
+- One idea per scene, short spoken sentences, everyday words. Write numbers the way they're said.
+- Put a small surprise or "wait, what?" in the middle to stop people leaving.
+- The last scene loops back to the hook or gives one clear next step, then "Follow for ..." in under 8 words.
+- Use only `keyFacts` from the brief. If a sentence needs a fact we don't have, cut the sentence.
+- Pick `paletteStart` (0 to 7) different from the last video in `log/history.json`.

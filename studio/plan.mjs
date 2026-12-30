@@ -1,0 +1,58 @@
+// Rules every episode plan must meet before the Video Maker renders it.
+export function validatePlan(plan) {
+  const fail = message => { throw new Error('plan.json: ' + message); };
+  if (!plan || typeof plan !== 'object') fail('not an object.');
+  const title = String(plan.title || '').trim();
+  if (!title || [...title].length > 100 || /[<>]/.test(title)) fail('title must be 1 to 100 characters with no < or >.');
+  if (!Array.isArray(plan.scenes) || plan.scenes.length < 3 || plan.scenes.length > 12) fail('needs 3 to 12 scenes.');
+  const scenes = plan.scenes.map((s, i) => {
+    const say = String(s?.say || '').replace(/\s+/g, ' ').trim();
+    const show = String(s?.show || '').replace(/\s+/g, ' ').trim();
+    if (!say) fail(`scene ${i + 1} has nothing to say.`);
+    if (!show || show.length > 48) fail(`scene ${i + 1} needs on-screen text of 1 to 48 characters.`);
+    return { say, show };
+  });
+  const words = scenes.reduce((n, s) => n + s.say.split(' ').length, 0);
+  if (words > 170) fail(`the narration has ${words} words; keep it under 170 so the Short stays under a minute.`);
+  return { ...plan, title, scenes, paletteStart: Number.isInteger(plan.paletteStart) ? plan.paletteStart : 0 };
+}
+
+// Caption chunks of up to 3 words or about 14 letters, breaking after punctuation.
+export function chunkWords(text) {
+  const chunks = [];
+  let current = [];
+  for (const word of text.split(' ')) {
+    current.push(word);
+    if (current.length === 3 || current.join(' ').length >= 14 || /[.,!?;:]$/.test(word)) { chunks.push(current.join(' ')); current = []; }
+  }
+  if (current.length) chunks.push(current.join(' '));
+  return chunks;
+}
+
+// Spreads chunks over the spoken length, weighted by how long each one is to say.
+export function timeChunks(chunks, seconds) {
+  const weights = chunks.map(c => c.length + 3);
+  const sum = weights.reduce((a, b) => a + b, 0);
+  let t = 0;
+  return chunks.map((text, i) => {
+    const start = t;
+    t += seconds * weights[i] / sum;
+    return { text, start, end: i === chunks.length - 1 ? seconds + 0.25 : t };
+  });
+}
+
+export function wrapLines(text, width) {
+  const lines = [];
+  let line = '';
+  for (const word of text.split(' ')) {
+    if (line && (line + ' ' + word).length > width) { lines.push(line); line = word; }
+    else line = line ? line + ' ' + word : word;
+  }
+  if (line) lines.push(line);
+  return lines.slice(0, 4);
+}
+
+// Font size that keeps one caption line inside a 1080 px wide frame (about 0.56 em per letter in Segoe UI Black).
+export function captionSize(text, max = 92) {
+  return Math.max(48, Math.min(max, Math.floor(980 / (Math.max(1, text.length) * 0.56))));
+}

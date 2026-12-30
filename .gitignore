@@ -1,0 +1,9 @@
+episodes/*/work/
+episodes/*/short.mp4
+episodes/*/thumbnail.jpg
+node_modules/
+studio/voices/
+# Microsoft's fonts stay on Windows; the cloud fetches the open-licence Archivo Black
+studio/fonts/seguibl.ttf
+studio/fonts/segoeuib.ttf
+studio/fonts/ArchivoBlack-Regular.ttf

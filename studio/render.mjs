@@ -1,0 +1,135 @@
+// Video Maker: turns episodes/<id>/plan.json into a vertical YouTube Short.
+//   node studio/render.mjs <episode-id>
+// Output in episodes/<id>/: short.mp4, thumbnail.jpg, render.json
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { loadChannel } from './channel.mjs';
+import { validatePlan, chunkWords, wrapLines, timeChunks, captionSize } from './plan.mjs';
+
+const run = promisify(execFile);
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const W = 1080, H = 1920, FPS = 30;
+const PALETTES = [
+  ['0x0f2027', '0x2c5364'], ['0x8E2DE2', '0x4A00E0'], ['0xf12711', '0xf5af19'], ['0x11998e', '0x38ef7d'],
+  ['0xfc466b', '0x3f5efb'], ['0x232526', '0x414345'], ['0xee0979', '0xff6a00'], ['0x1e3c72', '0x2a5298']
+];
+const ACCENT = '0xFFE14D';
+// Fonts are given relative to each scene's work folder, so no drive colon needs escaping.
+// Segoe UI Black where Windows has it; elsewhere the open-licence Archivo Black that cloud-setup.sh fetches.
+const FONT_FILE = ['seguibl.ttf', 'ArchivoBlack-Regular.ttf'].find(f => existsSync(join(root, 'studio', 'fonts', f)));
+const FONT = '../../../../studio/fonts/' + FONT_FILE;
+
+function tool(name) {
+  const env = process.env[name.toUpperCase() + '_BIN'];
+  if (env) return env;
+  const winget = 'C:/Users/' + (process.env.USERNAME || '') + '/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.1-essentials_build/bin/' + name + '.exe';
+  return existsSync(winget) ? winget : name;
+}
+const ffmpeg = tool('ffmpeg'), ffprobe = tool('ffprobe');
+
+async function duration(file) {
+  const { stdout } = await run(ffprobe, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]);
+  return Number(stdout.trim());
+}
+
+// Windows: the built-in voice (voice.ps1). Linux and Mac: Piper, a free open-source voice (voice_piper.py).
+async function speakAll(pairs, jobsFile, channel) {
+  await writeFile(jobsFile, pairs.map(([text, wav]) => text + '\t' + wav).join('\n'));
+  if (process.platform === 'win32') {
+    await run('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(root, 'studio', 'voice.ps1')], {
+      env: { ...process.env, STUDIO_JOBS: jobsFile, STUDIO_VOICE: channel.voice, STUDIO_VOICE_RATE: String(channel.voiceRate) },
+      timeout: 300000
+    });
+  } else {
+    const model = process.env.PIPER_MODEL || join(root, 'studio', 'voices', channel.piperVoice + '.onnx');
+    await run(process.env.PYTHON || 'python3', [join(root, 'studio', 'voice_piper.py'), model, jobsFile], { timeout: 300000 });
+  }
+}
+
+function sceneFilter({ index, heading, chunks, total, offset, length }) {
+  const fade = start => `alpha='min(1,max(0,(t-${start.toFixed(2)})*6))'`;
+  const parts = [`[0][1]overlay=x='-W+W*(${offset.toFixed(3)}+t)/${total.toFixed(3)}':y=${H - 36}:eval=frame[bg]`];
+  let last = 'bg';
+  const lines = wrapLines(heading, index === 0 ? 13 : 16);
+  const size = index === 0 ? 124 : 104;
+  lines.forEach((_, i) => {
+    const next = 'h' + i;
+    parts.push(`[${last}]drawtext=fontfile=${FONT}:textfile=head-${i}.txt:expansion=none:fontsize=${size}:fontcolor=white:borderw=10:bordercolor=black@0.85:x=(w-text_w)/2:y=${360 + i * (size + 24)}:${fade(0)}[${next}]`);
+    last = next;
+  });
+  chunks.forEach((chunk, i) => {
+    const next = 'c' + i;
+    const color = i % 2 ? ACCENT : 'white';
+    parts.push(`[${last}]drawtext=fontfile=${FONT}:textfile=cap-${i}.txt:expansion=none:fontsize=${captionSize(chunk.text)}:fontcolor=${color}:borderw=9:bordercolor=black:x=(w-text_w)/2:y=1240:enable='between(t,${chunk.start.toFixed(2)},${chunk.end.toFixed(2)})':${fade(chunk.start)}[${next}]`);
+    last = next;
+  });
+  parts.push(`[${last}]format=yuv420p[v]`);
+  parts.push(`[2]apad=whole_dur=${length.toFixed(3)}[a]`);
+  return parts.join(';\n');
+}
+
+export async function render(id) {
+  if (!FONT_FILE) throw new Error('No font in studio/fonts. On Linux run: bash studio/cloud-setup.sh');
+  const channel = await loadChannel();
+  const dir = join(root, 'episodes', id);
+  const plan = validatePlan(JSON.parse(await readFile(join(dir, 'plan.json'), 'utf8')));
+  const work = join(dir, 'work');
+  await rm(work, { recursive: true, force: true });
+  await mkdir(work, { recursive: true });
+
+  // Narration first: scene lengths come from the voice.
+  const pairs = [];
+  for (const [i, scene] of plan.scenes.entries()) {
+    const text = join(work, `say-${i}.txt`), wav = join(work, `say-${i}.wav`);
+    await writeFile(text, scene.say);
+    pairs.push([text, wav]);
+  }
+  await speakAll(pairs, join(work, 'voice-jobs.txt'), channel);
+  const scenes = [];
+  for (const [i, scene] of plan.scenes.entries()) scenes.push({ ...scene, wav: pairs[i][1], voice: await duration(pairs[i][1]) });
+  const total = scenes.reduce((sum, s) => sum + s.voice + 0.25, 0);
+  if (total > channel.maxSeconds) throw new Error(`The narration runs ${total.toFixed(1)} s; the limit is ${channel.maxSeconds} s. Shorten the script.`);
+
+  let offset = 0;
+  const clips = [];
+  for (const [i, scene] of scenes.entries()) {
+    const length = scene.voice + 0.25;
+    const sceneDir = join(work, 'scene-' + i);
+    await mkdir(sceneDir, { recursive: true });
+    const lines = wrapLines(scene.show, i === 0 ? 13 : 16);
+    for (const [k, line] of lines.entries()) await writeFile(join(sceneDir, `head-${k}.txt`), line);
+    const chunks = timeChunks(chunkWords(scene.say), scene.voice);
+    for (const [k, chunk] of chunks.entries()) await writeFile(join(sceneDir, `cap-${k}.txt`), chunk.text);
+    await writeFile(join(sceneDir, 'filter.txt'), sceneFilter({ index: i, heading: scene.show, chunks, total, offset, length }));
+    const [c0, c1] = PALETTES[(plan.paletteStart + i) % PALETTES.length];
+    const clip = join(work, `scene-${i}.mp4`);
+    await run(ffmpeg, ['-v', 'error', '-y',
+      '-f', 'lavfi', '-i', `gradients=s=${W}x${H}:c0=${c0}:c1=${c1}:speed=0.015:r=${FPS}:d=${length.toFixed(3)}`,
+      '-f', 'lavfi', '-i', `color=c=${ACCENT}:s=${W}x36:r=${FPS}:d=${length.toFixed(3)}`,
+      '-i', scene.wav,
+      '-/filter_complex', 'filter.txt', '-map', '[v]', '-map', '[a]', '-t', length.toFixed(3),
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-r', String(FPS),
+      '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2', clip], { cwd: sceneDir, timeout: 300000 });
+    clips.push(clip);
+    offset += length;
+  }
+
+  await writeFile(join(work, 'clips.txt'), clips.map(c => `file '${c.replace(/\\/g, '/')}'`).join('\n'));
+  const out = join(dir, 'short.mp4');
+  await run(ffmpeg, ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', join(work, 'clips.txt'), '-c', 'copy', '-movflags', '+faststart', out]);
+  await run(ffmpeg, ['-v', 'error', '-y', '-ss', '0.8', '-i', out, '-frames:v', '1', '-q:v', '3', join(dir, 'thumbnail.jpg')]);
+  const report = { id, seconds: Number((await duration(out)).toFixed(2)), scenes: scenes.length, width: W, height: H, renderedAt: new Date().toISOString() };
+  await writeFile(join(dir, 'render.json'), JSON.stringify(report, null, 2));
+  if (!channel.keepWorkFiles) await rm(work, { recursive: true, force: true });
+  return report;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const id = process.argv[2];
+  if (!id) { console.error('Usage: node studio/render.mjs <episode-id>'); process.exit(1); }
+  render(id).then(r => console.log(JSON.stringify(r)), e => { console.error('Render failed: ' + e.message); process.exit(1); });
+}

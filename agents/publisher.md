@@ -1,0 +1,16 @@
+# Publisher
+
+**Goal:** upload the checked Short to the channel with Uplika. Only run when `check.json` says `passed: true`.
+
+1. `media_presign` with `fileName: "short.mp4"`, `contentType: "video/mp4"`, `bytes` (file size), `width: 1080`, `height: 1920`, `durationMs`, `aiGenerated: true`.
+2. PUT the file: `curl -fsS -X PUT -H "Content-Type: video/mp4" --data-binary @episodes/<id>/short.mp4 "<uploadUrl>"`.
+3. `media_complete` with the media id. Do the same three steps for `thumbnail.jpg` (`image/jpeg`).
+4. `publish` with `accountIds: [uplikaAccountId]`, `mediaIds: [video id]`, `content`: the description, `wait: true`, and `options.youtube`: `title`, `tags`, `privacyStatus` (private unless `autoPublish` is true, then `privacy` from `channel.json`), `containsSyntheticMedia: false` (text animation, no realistic fake footage), `defaultLanguage` from `channel.json`, `thumbnailMediaId`. If today's `postingTimeLocal` (in `timezone`) is more than 10 minutes away, pass it as `scheduledAt` (with the offset, e.g. `+05:30`) instead of `wait`: Uplika sends it then, even if this computer is off.
+5. `get_post` until there's a permalink, then append to `log/history.json`:
+   `{ "id": "<episode id>", "postId": "...", "url": "...", "title": "...", "topic": "...", "hook": "...", "privacy": "...", "publishedAt": "...", "stats": [] }`.
+
+If the upload fails, stop and report the error. Retry once at most.
+
+## When Uplika says `youtube_daily_cap`
+
+Uplika's YouTube upload limit is shared by all its users and refills at midnight Pacific time (08:00 UTC). Don't retry right away: publish the same media again with `scheduledAt` set to 08:05 UTC the next morning, log it as scheduled, and tell the owner. A later run fills in `url` and `publishedAt` with `get_post`.

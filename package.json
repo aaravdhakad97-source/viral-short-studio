@@ -1,0 +1,9 @@
+{
+  "name": "viral-shorts-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node studio/render.mjs",
+    "test": "node --test"
+  }
+}

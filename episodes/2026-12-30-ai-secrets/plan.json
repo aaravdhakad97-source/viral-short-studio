@@ -1,0 +1,16 @@
+{
+  "title": "Stop Telling AI Your Secrets 😳 #shorts",
+  "description": "Your AI chats may not be as private as you think. Here's what to never paste into a chatbot, and the one setting to check today.\n\nNarration is an AI voice. Facts checked against how major chatbot apps describe their own data settings.\n\n#ai #chatgpt #privacy #techtips #shorts",
+  "tags": ["ai privacy", "chatgpt tips", "ai chatbot", "online safety", "tech tips", "ai for beginners", "shorts"],
+  "trend": "Stop-doing-X money/safety tips for everyday AI users are breaking out (Stop Paying for AI: 819K views on a 914-subscriber channel, 2026-12-24).",
+  "paletteStart": 6,
+  "scenes": [
+    { "show": "STOP telling AI your secrets", "say": "Stop typing this into AI chatbots. Seriously." },
+    { "show": "Your chats can be saved", "say": "Many AI apps save your chats, and some use them to train future models unless you switch that off." },
+    { "show": "Real people may read them", "say": "Some companies have people review conversations to improve quality. So never paste passwords, bank details, or ID numbers." },
+    { "show": "Check this setting", "say": "Open your chatbot's settings, find data controls, and turn off training on your chats." },
+    { "show": "Use temporary chat", "say": "Many apps also have a temporary chat mode that isn't saved to your history." },
+    { "show": "The 1 rule", "say": "Simple rule. If you wouldn't post it publicly, don't paste it into an AI." },
+    { "show": "Follow for daily AI tips", "say": "Follow for one AI tip a day that keeps you smarter and safer." }
+  ]
+}
