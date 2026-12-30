@@ -3,7 +3,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const defaults = { voice: 'Microsoft Zira Desktop', piperVoice: 'en_US-lessac-medium', voiceRate: 1, maxSeconds: 58, keepWorkFiles: false };
+const defaults = { voice: 'Microsoft Zira Desktop', piperVoice: 'en_US-libritts_r-medium', voiceRate: 1, maxSeconds: 58, keepWorkFiles: false };
 
 export async function loadChannel() {
   const saved = JSON.parse(await readFile(join(root, 'channel.json'), 'utf8'));

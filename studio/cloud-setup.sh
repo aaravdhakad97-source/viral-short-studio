@@ -10,14 +10,15 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
   $SUDO apt-get update -qq
   $SUDO apt-get install -y -qq ffmpeg >/dev/null
 fi
-ffmpeg -hide_banner -filters 2>/dev/null | grep -q drawtext || { echo "This FFmpeg has no drawtext filter"; exit 1; }
+# grep without -q reads everything, so pipefail doesn't see FFmpeg's broken-pipe exit as a failure
+ffmpeg -hide_banner -filters 2>/dev/null | grep drawtext >/dev/null || { echo "This FFmpeg has no drawtext filter"; exit 1; }
 
 python3 -c "import piper" 2>/dev/null || pip install -q piper-tts || pip install -q --break-system-packages piper-tts
 
-VOICE="$(node -e "console.log(require('./channel.json').piperVoice || 'en_US-lessac-medium')")"
+VOICE="$(node -e "console.log(require('./channel.json').piperVoice || 'en_US-libritts_r-medium')")"
 mkdir -p studio/voices
 if [ ! -s "studio/voices/$VOICE.onnx" ]; then
-  # Voice names look like en_US-lessac-medium: language_REGION-name-quality
+  # Voice names look like en_US-libritts_r-medium: language_REGION-name-quality
   LANG_REGION="${VOICE%%-*}"; REST="${VOICE#*-}"; NAME="${REST%-*}"; QUALITY="${REST##*-}"
   BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/${LANG_REGION%%_*}/$LANG_REGION/$NAME/$QUALITY/$VOICE"
   curl -fsSL -o "studio/voices/$VOICE.onnx" "$BASE.onnx"

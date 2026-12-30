@@ -31,6 +31,17 @@ function tool(name) {
 }
 const ffmpeg = tool('ffmpeg'), ffprobe = tool('ffprobe');
 
+// FFmpeg 7 and later read a filter file with -/filter_complex; older ones (Ubuntu's 6.1) need -filter_complex_script.
+let filterFileFlag;
+async function filterFileOption() {
+  if (!filterFileFlag) {
+    const { stdout } = await run(ffmpeg, ['-version']);
+    const major = Number((stdout.match(/ffmpeg version n?(\d+)/) || [])[1]);
+    filterFileFlag = major >= 7 ? '-/filter_complex' : '-filter_complex_script';
+  }
+  return filterFileFlag;
+}
+
 async function duration(file) {
   const { stdout } = await run(ffprobe, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]);
   return Number(stdout.trim());
@@ -111,7 +122,7 @@ export async function render(id) {
       '-f', 'lavfi', '-i', `gradients=s=${W}x${H}:c0=${c0}:c1=${c1}:speed=0.015:r=${FPS}:d=${length.toFixed(3)}`,
       '-f', 'lavfi', '-i', `color=c=${ACCENT}:s=${W}x36:r=${FPS}:d=${length.toFixed(3)}`,
       '-i', scene.wav,
-      '-/filter_complex', 'filter.txt', '-map', '[v]', '-map', '[a]', '-t', length.toFixed(3),
+      await filterFileOption(), 'filter.txt', '-map', '[v]', '-map', '[a]', '-t', length.toFixed(3),
       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-r', String(FPS),
       '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2', clip], { cwd: sceneDir, timeout: 300000 });
     clips.push(clip);

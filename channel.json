@@ -14,5 +14,6 @@
   "voice": "Microsoft Zira Desktop",
   "voiceRate": 1,
   "maxSeconds": 58,
-  "keepWorkFiles": false
+  "keepWorkFiles": false,
+  "piperVoice": "en_US-libritts_r-medium"
 }
