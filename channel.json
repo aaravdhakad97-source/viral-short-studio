@@ -6,8 +6,12 @@
   "language": "en",
   "country": "US",
   "format": "vertical YouTube Shorts, 30 to 55 seconds",
-  "videosPerDay": 1,
-  "postingTimeLocal": "18:30",
+  "videosPerDay": 3,
+  "postingTimesLocal": [
+    "06:30",
+    "14:30",
+    "22:30"
+  ],
   "timezone": "Asia/Kolkata",
   "privacy": "public",
   "autoPublish": true,

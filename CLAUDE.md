@@ -7,7 +7,7 @@ The owner wants every video to have the best possible chance of going viral. Nob
 ## One production run (do these in order)
 
 0. **In the cloud (Linux)**, run `bash studio/cloud-setup.sh` first. It installs FFmpeg, the Piper voice and the font.
-1. **Read the state.** `channel.json`, `log/history.json` (create `[]` if missing) and `log/lessons.md`. Also call Uplika `list_posts` for our account: it is the real record of what was uploaded or scheduled, so add anything missing from `history.json` and fill in links. Count videos published or scheduled for today (in `timezone`); stop if `videosPerDay` is reached.
+1. **Read the state.** `channel.json`, `log/history.json` (create `[]` if missing) and `log/lessons.md`. Also call Uplika `list_posts` for our account: it is the real record of what was uploaded or scheduled, so add anything missing from `history.json` and fill in links. Count videos published or scheduled for today (in `timezone`); stop if `videosPerDay` is reached. Then pick **this run's slot**: the first time in `postingTimesLocal` (today, in `timezone`) that is more than 10 minutes from now and has no post published or scheduled within 30 minutes of it. If no slot is left today, stop. Each slot gets exactly one Short.
 2. **Analyst** (`agents/analyst.md`): update stats for videos older than 24 h and refresh `log/lessons.md`.
 3. **Trend Scout** (`agents/trend-scout.md`): pick one topic and write `episodes/<id>/brief.json`.
 4. **Hook Writer** and **Scriptwriter** (`agents/hook-writer.md`, `agents/scriptwriter.md`): write `episodes/<id>/plan.json`.
