@@ -1,0 +1,44 @@
+{
+  "topic": "4 hidden phone features most people don't use",
+  "angle": "Viewer-centred curiosity: a secret button on the phone you already own. Different kind of topic from today's earlier privacy warning.",
+  "hooks": [
+    "Your phone may have an invisible button.",
+    "Stop retyping text you see in photos.",
+    "You're using your keyboard wrong.",
+    "4 phone tricks you've probably never tried.",
+    "Your phone can do this and nobody told you."
+  ],
+  "evidence": [
+    {
+      "title": "Hidden iPhone Features You Never Knew About…",
+      "views": 328653,
+      "subscribers": 243000,
+      "url": "https://www.youtube.com/watch?v=IMrNr6L26Gk"
+    },
+    {
+      "title": "3 Hidden iPhone Tricks You Probably Didn't Know",
+      "views": 1240,
+      "subscribers": 11,
+      "url": "https://www.youtube.com/watch?v=8qAThMe5NT8"
+    },
+    {
+      "title": "3 Secret Things Your AirPods Can Do",
+      "views": 1237,
+      "subscribers": 7,
+      "url": "https://www.youtube.com/watch?v=P3ixTU2ATxw"
+    }
+  ],
+  "keyFacts": [
+    "iPhone 8 and later have Back Tap (Settings, Accessibility, Touch, Back Tap): double or triple tapping the back can run an action such as a screenshot",
+    "Many Google Pixel phones have a similar gesture called Quick Tap",
+    "On iPhone, touching and holding the space bar turns the keyboard into a trackpad for moving the cursor",
+    "On Gboard, sliding a finger along the space bar moves the cursor",
+    "Supported iPhones let you touch and hold text in a photo to copy it (Live Text)",
+    "Google Lens on Android can copy text from a photo",
+    "The iPhone Notes app and Google Drive on Android can scan paper documents"
+  ],
+  "avoid": [
+    "Secret dialer codes (differ by phone and carrier)",
+    "Claims that every phone has these features"
+  ]
+}

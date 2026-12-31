@@ -1,0 +1,46 @@
+{
+  "title": "Your Phone May Have A Hidden Button 🤫 #shorts",
+  "description": "4 phone features worth trying today, from a tap-the-back shortcut to copying text out of a photo.\nWhich one was new to you? Features depend on your phone model.\n\nNarration is an AI voice.\n\n#phonetips #iphone #android #techtips #shorts\nVoice: Piper, trained on LibriTTS-R (CC BY 4.0).",
+  "tags": [
+    "hidden phone features",
+    "phone tips and tricks",
+    "iphone back tap",
+    "pixel quick tap",
+    "android tricks",
+    "copy text from photo",
+    "tech tips",
+    "shorts"
+  ],
+  "trend": "Hidden phone feature Shorts are pulling views this week (Hidden iPhone Features: 328K views, 2026-12-26).",
+  "paletteStart": 1,
+  "scenes": [
+    {
+      "show": "Your phone has a SECRET button?",
+      "say": "Your phone may have an invisible button."
+    },
+    {
+      "show": "Tap the BACK of your phone",
+      "say": "It's on the back. On iPhone it's called Back Tap, and many Pixel phones call it Quick Tap."
+    },
+    {
+      "show": "Double tap = screenshot",
+      "say": "Switch it on in settings, and two taps can take a screenshot."
+    },
+    {
+      "show": "Space bar = trackpad",
+      "say": "Next, your space bar. On iPhone, hold it and drag to move the cursor. On Gboard, just slide along it."
+    },
+    {
+      "show": "Copy text from a PHOTO",
+      "say": "Stop retyping things. Many phones can copy words straight out of a photo, using Live Text or Google Lens."
+    },
+    {
+      "show": "Your camera is a scanner",
+      "say": "And you don't need a scanner. The Notes app on iPhone, or Google Drive on Android, can scan paper."
+    },
+    {
+      "show": "Which one was new to you?",
+      "say": "Which one was new to you? Follow for more phone tricks."
+    }
+  ]
+}
