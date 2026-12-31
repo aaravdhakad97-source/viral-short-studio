@@ -5,3 +5,5 @@ node_modules/
 # Microsoft's fonts stay on Windows; the cloud uses the open-licence Archivo Black (OFL.txt)
 studio/fonts/seguibl.ttf
 studio/fonts/segoeuib.ttf
+voice-samples.mp3
+cartoon-voice-test.mp4

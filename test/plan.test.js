@@ -37,3 +37,10 @@ test('headings wrap into at most 4 lines', () => {
   assert.deepEqual(wrapLines('STOP telling AI your secrets', 13), ['STOP telling', 'AI your', 'secrets']);
   assert.ok(wrapLines(Array(30).fill('word').join(' '), 10).length <= 4);
 });
+
+test('voiceStyle defaults to natural and only allows natural or cartoon', () => {
+  const three = [scene('One.'), scene('Two.'), scene('Three.')];
+  assert.equal(validatePlan({ title: 'ok', scenes: three }).voiceStyle, 'natural');
+  assert.equal(validatePlan({ title: 'ok', scenes: three, voiceStyle: 'cartoon' }).voiceStyle, 'cartoon');
+  assert.throws(() => validatePlan({ title: 'ok', scenes: three, voiceStyle: 'robot' }), /voiceStyle/);
+});

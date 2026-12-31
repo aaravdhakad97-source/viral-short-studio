@@ -14,7 +14,9 @@ export function validatePlan(plan) {
   });
   const words = scenes.reduce((n, s) => n + s.say.split(' ').length, 0);
   if (words > 170) fail(`the narration has ${words} words; keep it under 170 so the Short stays under a minute.`);
-  return { ...plan, title, scenes, paletteStart: Number.isInteger(plan.paletteStart) ? plan.paletteStart : 0 };
+  const voiceStyle = plan.voiceStyle ?? 'natural';
+  if (!['natural', 'cartoon'].includes(voiceStyle)) fail('voiceStyle must be "natural" or "cartoon".');
+  return { ...plan, title, scenes, voiceStyle, paletteStart: Number.isInteger(plan.paletteStart) ? plan.paletteStart : 0 };
 }
 
 // Caption chunks of up to 3 words or about 14 letters, breaking after punctuation.

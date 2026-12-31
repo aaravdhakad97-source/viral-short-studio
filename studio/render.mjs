@@ -1,7 +1,7 @@
 // Video Maker: turns episodes/<id>/plan.json into a vertical YouTube Short.
 //   node studio/render.mjs <episode-id>
 // Output in episodes/<id>/: short.mp4, thumbnail.jpg, render.json
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, rename } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,17 +47,28 @@ async function duration(file) {
   return Number(stdout.trim());
 }
 
-// Windows: the built-in voice (voice.ps1). Linux and Mac: Piper, a free open-source voice (voice_piper.py).
-async function speakAll(pairs, jobsFile, channel) {
+// Windows: the built-in voice (voice.ps1). Linux and Mac: Piper, a free open-source voice (voice_piper.py),
+// with the speaker of the plan's voice style. A style with pitch above 1 is a cartoon voice: higher, a bit quicker.
+async function speakAll(pairs, jobsFile, channel, style) {
   await writeFile(jobsFile, pairs.map(([text, wav]) => text + '\t' + wav).join('\n'));
-  if (process.platform === 'win32') {
+  if (process.platform === 'win32' && process.env.STUDIO_VOICE_ENGINE !== 'piper') {
     await run('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(root, 'studio', 'voice.ps1')], {
       env: { ...process.env, STUDIO_JOBS: jobsFile, STUDIO_VOICE: channel.voice, STUDIO_VOICE_RATE: String(channel.voiceRate) },
       timeout: 300000
     });
   } else {
     const model = process.env.PIPER_MODEL || join(root, 'studio', 'voices', channel.piperVoice + '.onnx');
-    await run(process.env.PYTHON || 'python3', [join(root, 'studio', 'voice_piper.py'), model, jobsFile, String(channel.piperLengthScale)], { timeout: 300000 });
+    await run(process.env.PYTHON || 'python3', [join(root, 'studio', 'voice_piper.py'), model, jobsFile, String(channel.piperLengthScale), String(style.speaker || '')], { timeout: 300000 });
+  }
+  if (style.pitch && style.pitch !== 1) {
+    for (const [, wav] of pairs) {
+      const { stdout } = await run(ffprobe, ['-v', 'error', '-show_entries', 'stream=sample_rate', '-of', 'csv=p=0', wav]);
+      const rate = Number(stdout.trim()) || 22050;
+      const tempo = (style.speed || 1) / style.pitch;
+      const shifted = wav.replace(/\.wav$/, '-pitched.wav');
+      await run(ffmpeg, ['-v', 'error', '-y', '-i', wav, '-af', `asetrate=${Math.round(rate * style.pitch)},aresample=${rate},atempo=${tempo.toFixed(4)}`, shifted]);
+      await rename(shifted, wav);
+    }
   }
 }
 
@@ -99,7 +110,8 @@ export async function render(id) {
     await writeFile(text, scene.say);
     pairs.push([text, wav]);
   }
-  await speakAll(pairs, join(work, 'voice-jobs.txt'), channel);
+  const style = channel.voiceStyles[plan.voiceStyle] || channel.voiceStyles.natural || {};
+  await speakAll(pairs, join(work, 'voice-jobs.txt'), channel, style);
   const scenes = [];
   for (const [i, scene] of plan.scenes.entries()) scenes.push({ ...scene, wav: pairs[i][1], voice: await duration(pairs[i][1]) });
   const total = scenes.reduce((sum, s) => sum + s.voice + 0.25, 0);

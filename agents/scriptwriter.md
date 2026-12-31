@@ -9,6 +9,7 @@ Write `episodes/<id>/plan.json` (the Video Maker's input):
   "title": "draft title", "description": "draft", "tags": [],
   "trend": "one line from the brief's evidence",
   "paletteStart": 0,
+  "voiceStyle": "natural",
   "scenes": [ { "show": "on-screen text, max 48 characters", "say": "what the voice says" } ]
 }
 ```
@@ -21,3 +22,4 @@ Rules:
 - The last scene loops back to the hook or gives one clear next step, then "Follow for ..." in under 8 words.
 - Use only `keyFacts` from the brief. If a sentence needs a fact we don't have, cut the sentence.
 - Pick `paletteStart` (0 to 7) different from the last video in `log/history.json`.
+- Pick `voiceStyle`: `"natural"` (a realistic human-sounding narrator) for facts, safety, news and how-tos; `"cartoon"` (a higher, playful character voice) for funny, light or "weird fact" topics. Write cartoon scripts with more energy and exclamations. Log the style in `history.json` so the Analyst can compare which one gets more views.
