@@ -15,7 +15,8 @@ thumb="$root/episodes/$id/thumbnail.jpg"
 [ -f "$thumb" ] || { echo "missing $thumb" >&2; exit 1; }
 
 remote="$(git -C "$root" remote get-url origin)"
-slug="$(printf '%s' "$remote" | sed -E 's#^.*github\.com[:/]##; s#\.git$##')"
+# owner/repo = the last two parts of the remote (works for github.com and the cloud's git proxy).
+slug="$(printf '%s' "$remote" | sed -E 's#\.git/?$##; s#:#/#g' | awk -F/ '{print $(NF-1)"/"$NF}')"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
