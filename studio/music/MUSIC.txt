@@ -1,0 +1,8 @@
+Background music for the channel's Shorts.
+
+aura-silent-storm.mp3  slow, cinematic: sub drone, dark pad, heavy boom every 4 s, lonely bell
+aura-cold-steps.mp3    dark phonk feel, 120 bpm: kick, distorted 808, cowbell melody, soft hats
+
+Both tracks are original: studio/make-music.sh builds them note by note with FFmpeg's tone
+generator. No samples, loops or melodies from anyone else are used, so the channel owns them and
+can use them in any video. Run `bash studio/make-music.sh` to make them again.

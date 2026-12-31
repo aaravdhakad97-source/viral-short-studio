@@ -44,3 +44,10 @@ test('voiceStyle defaults to natural and only allows natural or cartoon', () => 
   assert.equal(validatePlan({ title: 'ok', scenes: three, voiceStyle: 'cartoon' }).voiceStyle, 'cartoon');
   assert.throws(() => validatePlan({ title: 'ok', scenes: three, voiceStyle: 'robot' }), /voiceStyle/);
 });
+
+test('music is optional and must be a plain track name', () => {
+  const three = [scene('One.'), scene('Two.'), scene('Three.')];
+  assert.equal(validatePlan({ title: 'ok', scenes: three }).music, null);
+  assert.equal(validatePlan({ title: 'ok', scenes: three, music: 'aura-cold-steps' }).music, 'aura-cold-steps');
+  assert.throws(() => validatePlan({ title: 'ok', scenes: three, music: '../secret' }), /music/);
+});

@@ -23,3 +23,4 @@ Rules:
 - Use only `keyFacts` from the brief. If a sentence needs a fact we don't have, cut the sentence.
 - Pick `paletteStart` (0 to 7) different from the last video in `log/history.json`.
 - Pick `voiceStyle`: `"natural"` (a realistic human-sounding narrator) for facts, safety, news and how-tos; `"cartoon"` (a higher, playful character voice) for funny, light or "weird fact" topics. Write cartoon scripts with more energy and exclamations. Log the style in `history.json` so the Analyst can compare which one gets more views.
+- Kael aura stories (series/kael.md) use `"voiceStyle": "aura"` (deep, slow storyteller) and `"music"`: `"aura-silent-storm"` or `"aura-cold-steps"`. Leave `music` out for tech Shorts unless a calm bed fits. Only tracks in studio/music (our own, made by studio/make-music.sh) may be used.

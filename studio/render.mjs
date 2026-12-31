@@ -143,7 +143,23 @@ export async function render(id) {
 
   await writeFile(join(work, 'clips.txt'), clips.map(c => `file '${c.replace(/\\/g, '/')}'`).join('\n'));
   const out = join(dir, 'short.mp4');
-  await run(ffmpeg, ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', join(work, 'clips.txt'), '-c', 'copy', '-movflags', '+faststart', out]);
+  const music = plan.music ? join(root, 'studio', 'music', plan.music + '.mp3') : null;
+  if (music && !existsSync(music)) throw new Error(`No music track studio/music/${plan.music}.mp3. Run: bash studio/make-music.sh`);
+  const joined = music ? join(work, 'joined.mp4') : out;
+  await run(ffmpeg, ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', join(work, 'clips.txt'), '-c', 'copy', '-movflags', '+faststart', joined]);
+  if (music) {
+    // Our own music under the voice: quieter while the narrator speaks, fading out at the end.
+    const end = offset;
+    const mix = [
+      '[0:a]asplit=2[voice][key]',
+      `[1:a]volume=${(channel.musicVolume ?? 0.45).toFixed(2)},atrim=0:${end.toFixed(3)},afade=t=out:st=${Math.max(0, end - 1.5).toFixed(3)}:d=1.5[bed]`,
+      '[bed][key]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=350[ducked]',
+      '[voice][ducked]amix=inputs=2:duration=first:normalize=0[a]'
+    ].join(';');
+    await run(ffmpeg, ['-v', 'error', '-y', '-i', joined, '-stream_loop', '-1', '-i', music,
+      '-filter_complex', mix, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100',
+      '-shortest', '-movflags', '+faststart', out], { timeout: 300000 });
+  }
   await run(ffmpeg, ['-v', 'error', '-y', '-ss', '0.8', '-i', out, '-frames:v', '1', '-q:v', '3', join(dir, 'thumbnail.jpg')]);
   const report = { id, seconds: Number((await duration(out)).toFixed(2)), scenes: scenes.length, width: W, height: H, renderedAt: new Date().toISOString() };
   await writeFile(join(dir, 'render.json'), JSON.stringify(report, null, 2));
