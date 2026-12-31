@@ -2,6 +2,11 @@
 
 **Goal:** upload the checked Short to the channel with Uplika. Only run when `check.json` says `passed: true`.
 
+**In the cloud (Linux)** direct uploads are blocked by the network, so do this instead of steps 1 to 3:
+run `bash studio/host-media.sh <id>`. It puts the video and thumbnail on the repo's `claude/media` branch and prints two public URLs (video, then thumbnail). Call `media_from_url` with the video URL and `aiGenerated: true`, then `media_from_url` with the thumbnail URL. Use the two media ids in step 4. If `host-media.sh` cannot push, stop and report it.
+
+**On the laptop (Windows):**
+
 1. `media_presign` with `fileName: "short.mp4"`, `contentType: "video/mp4"`, `bytes` (file size), `width: 1080`, `height: 1920`, `durationMs`, `aiGenerated: true`.
 2. PUT the file: `curl -fsS -X PUT -H "Content-Type: video/mp4" --data-binary @episodes/<id>/short.mp4 "<uploadUrl>"`.
 3. `media_complete` with the media id. Do the same three steps for `thumbnail.jpg` (`image/jpeg`).
