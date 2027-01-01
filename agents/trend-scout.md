@@ -12,3 +12,9 @@ Write `episodes/<id>/brief.json`:
 ```json
 { "topic": "...", "angle": "why this will make people stop scrolling", "evidence": [{ "title": "...", "views": 0, "subscribers": 0, "url": "..." }], "keyFacts": ["only facts that are well established"], "avoid": ["claims we could not check"] }
 ```
+
+## The daily Kael slot
+
+Each day one slot is a Kael aura story (our own character, `series/kael.md`) and the other two are tech Shorts. The Kael story takes the **14:30** slot; if that slot is already taken or passed, use the next free slot that day. Only one Kael story a day: if one is already published or scheduled today, pick a tech topic.
+
+For the Kael slot, skip the YouTube search and the 30-day topic check. Take the first story in `series/kael.md` that has no episode in `log/history.json`. When all written stories are used, write a new one in `series/kael.md` first, following its rules and with a new "Never…" line, then use it. Write the brief with `"series": "kael"` and the story number.
