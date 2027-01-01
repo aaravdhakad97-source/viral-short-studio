@@ -1,0 +1,46 @@
+{
+  "title": "Why AI Can Fail At Counting Letters 🍓 #shorts",
+  "description": "Why a smart chatbot can trip over the letters in one word, and a simple way to help it.\nTry it on your favorite AI and see.\n\nNarration is an AI voice.\n\n#ai #chatbot #techfacts #didyouknow #shorts\nVoice: Piper, trained on LibriTTS-R (CC BY 4.0).",
+  "tags": [
+    "why ai cant count letters",
+    "strawberry ai test",
+    "how chatbots read words",
+    "what are ai tokens",
+    "ai explained simply",
+    "ai facts",
+    "did you know technology"
+  ],
+  "trend": "Short 'why AI gets it wrong' explainers pulled views far above their channel size this week.",
+  "paletteStart": 3,
+  "voiceStyle": "cartoon",
+  "scenes": [
+    {
+      "show": "Smart AI. Can't count?",
+      "say": "This super smart AI can fail at counting letters!"
+    },
+    {
+      "show": "It doesn't see letters",
+      "say": "Why? Because it usually doesn't see letters at all."
+    },
+    {
+      "show": "It reads in chunks",
+      "say": "It chops your text into chunks called tokens. A token can be a whole word, or just part of one."
+    },
+    {
+      "show": "Chunks become numbers",
+      "say": "Then every chunk turns into a number. The AI works with those numbers, not the letters inside."
+    },
+    {
+      "show": "How many R's in strawberry?",
+      "say": "So asking how many R's are in strawberry has famously tripped up chatbots. The answer is three!"
+    },
+    {
+      "show": "Help it: spell first",
+      "say": "Newer ones do better, but here's a trick. Ask it to spell the word letter by letter, then count."
+    },
+    {
+      "show": "Go test your AI",
+      "say": "Now go test your AI with a long word. Follow for more AI surprises!"
+    }
+  ]
+}

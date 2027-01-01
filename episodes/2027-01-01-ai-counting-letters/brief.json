@@ -1,0 +1,45 @@
+{
+  "topic": "Why AI chatbots stumble when counting letters in a word (tokens)",
+  "angle": "A child can do it, yet a smart chatbot can trip on it. Viewers can test it themselves.",
+  "evidence": [
+    {
+      "title": "Stop Making AI Guess! This Is Why AI Gets It Wrong",
+      "views": 699,
+      "subscribers": 4,
+      "url": "https://www.youtube.com/watch?v=spFuxEilmoQ"
+    },
+    {
+      "title": "How Many R in Strawberry? Why AI Got It Wrong",
+      "views": 175,
+      "subscribers": 7,
+      "url": "https://www.youtube.com/watch?v=ilIEQlXOZsU"
+    },
+    {
+      "title": "AI got the answer right. Its explanation was wrong.",
+      "views": 230,
+      "subscribers": 4,
+      "url": "https://www.youtube.com/watch?v=rChWrTwgJWU"
+    }
+  ],
+  "keyFacts": [
+    "AI language models split text into pieces called tokens, often whole words or parts of words",
+    "Each token is handled as a number, so the model does not directly see individual letters",
+    "Counting letters has tripped up many well-known chatbots; strawberry is a famous example",
+    "Many newer models do better, but can still slip",
+    "Asking the AI to spell the word letter by letter first usually helps",
+    "There are three letter R's in strawberry"
+  ],
+  "avoid": [
+    "exact token splits for a particular model",
+    "claims that every chatbot fails",
+    "success rates or numbers"
+  ],
+  "hooks": [
+    "Smart AI can fail at counting letters.",
+    "AI can't actually see your letters.",
+    "Ask AI to count the R's in strawberry.",
+    "Your chatbot reads words in chunks.",
+    "A kid can do this. AI may not."
+  ],
+  "note": "Evidence view counts are small: weak trend signal, chosen mainly as an evergreen, surprising AI fact."
+}

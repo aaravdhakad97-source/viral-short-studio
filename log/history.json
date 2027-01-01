@@ -41,6 +41,12 @@
         "views": 742,
         "likes": 10,
         "replies": 0
+      },
+      {
+        "at": "2027-01-01T05:01:00Z",
+        "views": 743,
+        "likes": 10,
+        "replies": 0
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -61,6 +67,12 @@
         "views": 1123,
         "likes": 11,
         "replies": 1
+      },
+      {
+        "at": "2027-01-01T05:01:00Z",
+        "views": 1319,
+        "likes": 10,
+        "replies": 1
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -78,6 +90,12 @@
     "stats": [
       {
         "at": "2026-12-31T21:02:00Z",
+        "views": 593,
+        "likes": 3,
+        "replies": 0
+      },
+      {
+        "at": "2027-01-01T05:01:00Z",
         "views": 593,
         "likes": 3,
         "replies": 0
@@ -127,6 +145,12 @@
         "views": 788,
         "likes": 3,
         "replies": 0
+      },
+      {
+        "at": "2027-01-01T05:01:00Z",
+        "views": 788,
+        "likes": 3,
+        "replies": 0
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -171,6 +195,12 @@
       {
         "at": "2026-12-31T21:02:00Z",
         "views": 1020,
+        "likes": 5,
+        "replies": 0
+      },
+      {
+        "at": "2027-01-01T05:01:00Z",
+        "views": 1026,
         "likes": 5,
         "replies": 0
       }
@@ -729,5 +759,202 @@
     "publishedAt": "2027-01-01T09:00:00Z",
     "stats": [],
     "notes": "Scheduled for the 14:30 IST slot; 06:30 was skipped because uploads are blocked until 13:30 IST."
+  },
+  {
+    "id": "post_42b73ef82f187dfe",
+    "postId": "post_42b73ef82f187dfe",
+    "url": "https://www.youtube.com/watch?v=03ArI2tcZfw",
+    "title": "The bully stole my book every day... 😨 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-24T09:11:26.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_6777cc152200488d",
+    "postId": "post_6777cc152200488d",
+    "url": "https://www.youtube.com/watch?v=3hXRB2ozntU",
+    "title": "The pizza man never let me pay... 😨 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-24T09:00:33.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_9a9ff4c56cd81b62",
+    "postId": "post_9a9ff4c56cd81b62",
+    "url": "https://www.youtube.com/watch?v=xifNyaxMpvI",
+    "title": "Papa kabhi chhutti nahi lete the... 😨 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-23T10:00:48.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_602a5cb63f0a28d5",
+    "postId": "post_602a5cb63f0a28d5",
+    "url": "https://www.youtube.com/watch?v=1VcCeG4Utlk",
+    "title": "Dost ne birthday par khaali dabba diya... 😨 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-23T10:42:19.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_3431b8182d99e0cf",
+    "postId": "post_3431b8182d99e0cf",
+    "url": "https://www.youtube.com/watch?v=cYW1QhpH4js",
+    "title": "Maa roz raat ko chupke se kya likhti thi? 😨 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-23T09:30:31.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_1e50b08b1b2b71bf",
+    "postId": "post_1e50b08b1b2b71bf",
+    "url": "https://www.youtube.com/watch?v=SuFMiG6593Y",
+    "title": "Dadi roz gate par paani kyun rakhti thi? 😨 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-23T09:00:30.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_000a82ace5e27d66",
+    "postId": "post_000a82ace5e27d66",
+    "url": "https://www.youtube.com/watch?v=GbpgmWLZSnc",
+    "title": "Main board nahi padh paata tha... phir sir ne kya kiya 😨 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-23T08:33:06.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_9a59f0cfed653a29",
+    "postId": "post_9a59f0cfed653a29",
+    "url": "https://www.youtube.com/watch?v=hbBeqxOllzk",
+    "title": "He Waited At The Bus Stop For 10 Years... 😨 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-22T14:02:54.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_962750356388e6dd",
+    "postId": "post_962750356388e6dd",
+    "url": "https://www.youtube.com/watch?v=vSMOk4SON7s",
+    "title": "My Teacher Gave Me Detention Every Friday... 😨 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-22T13:46:05.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_bc055fa93133eafc",
+    "postId": "post_bc055fa93133eafc",
+    "url": "https://www.youtube.com/watch?v=NhR_197qez8",
+    "title": "Mera Dost Roz Bhooka Rehta Tha... 🥹 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-21T15:01:18.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_f2599340c80716b7",
+    "postId": "post_f2599340c80716b7",
+    "url": "https://www.youtube.com/watch?v=TUaPhQdWciA",
+    "title": "Papa Roz Paidal Kyun Jaate The? 😢 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-21T14:43:05.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_90a7f1689e127889",
+    "postId": "post_90a7f1689e127889",
+    "url": "https://www.youtube.com/watch?v=nmISitjnXpo",
+    "title": "Maa Ne Kabhi Naya Phone Nahi Liya... 😢 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-21T14:01:32.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_46bd95d3db00210b",
+    "postId": "post_46bd95d3db00210b",
+    "url": "https://www.youtube.com/watch?v=jqEtjIcVHwQ",
+    "title": "Chowkidar Har Raat Bahar Khada Tha... 😨 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-21T13:31:17.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "post_cca38546b0e1bc80",
+    "postId": "post_cca38546b0e1bc80",
+    "url": "https://www.youtube.com/watch?v=iwg2z0Sewhg",
+    "title": "She Sat Under The SAME Tree Every Day... 😢 #shorts",
+    "topic": "animated story",
+    "hook": "story curiosity",
+    "privacy": "public",
+    "status": "published (public)",
+    "publishedAt": "2026-12-20T15:31:24.000Z",
+    "stats": [],
+    "notes": "Not made by the studio; added from Uplika list_posts."
+  },
+  {
+    "id": "2027-01-01-ai-counting-letters",
+    "postId": "post_7988fb14ef0850db",
+    "url": "",
+    "title": "Why AI Can Fail At Counting Letters 🍓 #shorts",
+    "topic": "why AI chatbots stumble at counting letters (tokens)",
+    "hook": "bold claim",
+    "voiceStyle": "cartoon",
+    "paletteStart": 3,
+    "privacy": "public",
+    "status": "scheduled",
+    "publishedAt": "2027-01-01T17:00:00Z",
+    "stats": [],
+    "notes": "22:30 IST slot."
   }
 ]
