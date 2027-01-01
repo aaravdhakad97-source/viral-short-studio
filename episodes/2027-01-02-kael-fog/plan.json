@@ -1,0 +1,18 @@
+{
+  "title": "Never Follow Kael Into The Fog 🌫️ #shorts",
+  "description": "Five hunters followed a quiet stranger up the mountain. Then the fog lifted.\nAn original aura story. Kael is our own character.\n\nNarration is an AI voice.\n\n#aura #story #storytime #legend #shorts\nVoice: Piper, trained on LibriTTS-R (CC BY 4.0).",
+  "tags": ["aura story", "never follow him", "short story", "legend story", "mystery story", "storytime", "kael"],
+  "trend": "Daily Kael aura story, episode 2.",
+  "paletteStart": 0,
+  "look": "kael",
+  "voiceStyle": "aura",
+  "music": "aura-silent-storm",
+  "scenes": [
+    {"show": "Into the fog? NEVER.", "say": "Never follow Kael into the fog.", "art": {"set": "mountain", "kael": "center", "aura": "blue"}},
+    {"show": "Five hunters tried", "say": "Five hunters followed him up the mountain, hoping for an easy robbery.", "art": {"set": "forest", "kael": "left", "aura": "red"}},
+    {"show": "He was gone", "say": "Then the fog rolled in. And just like that, he was gone.", "art": {"set": "mountain", "kael": "far", "aura": "blue"}},
+    {"show": "One more step...", "say": "When it lifted, they stood at the edge of a cliff. One more step, and they would have fallen.", "art": {"set": "cliff", "kael": "none", "aura": "red"}},
+    {"show": "There was no bridge", "say": "Across the canyon, Kael sat on a rock, waiting. There was no bridge.", "art": {"set": "cliff", "kael": "far", "aura": "gold"}},
+    {"show": "They stopped following", "say": "Nobody knows how he crossed. They just stopped following. Follow for more Kael.", "art": {"set": "mountain", "kael": "far", "aura": "gold"}}
+  ]
+}

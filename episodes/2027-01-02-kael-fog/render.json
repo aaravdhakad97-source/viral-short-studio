@@ -1,0 +1,11 @@
+{
+  "id": "2027-01-02-kael-fog",
+  "look": "kael",
+  "art": true,
+  "seconds": 26.59,
+  "scenes": 6,
+  "width": 1080,
+  "height": 1920,
+  "renderedAt": "2027-01-01T21:16:21.825Z",
+  "notes": "26.6 s. Checked 6 frames. Hook headline was clipped at the edges on the first render; on-screen text shortened and re-rendered."
+}

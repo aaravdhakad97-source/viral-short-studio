@@ -9,7 +9,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-31T08:05:40.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 7,
+        "likes": 1,
+        "replies": 0
+      }
+    ],
     "notes": "Custom thumbnail not applied: channel not verified. Made-for-kids not set on video."
   },
   {
@@ -22,7 +29,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-31T08:41:36.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 795,
+        "likes": 3,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -45,6 +59,12 @@
       {
         "at": "2027-01-01T05:01:00Z",
         "views": 743,
+        "likes": 10,
+        "replies": 0
+      },
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 746,
         "likes": 10,
         "replies": 0
       }
@@ -73,6 +93,12 @@
         "views": 1319,
         "likes": 10,
         "replies": 1
+      },
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1411,
+        "likes": 10,
+        "replies": 1
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -97,6 +123,12 @@
       {
         "at": "2027-01-01T05:01:00Z",
         "views": 593,
+        "likes": 3,
+        "replies": 0
+      },
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 597,
         "likes": 3,
         "replies": 0
       }
@@ -151,6 +183,12 @@
         "views": 788,
         "likes": 3,
         "replies": 0
+      },
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 790,
+        "likes": 3,
+        "replies": 0
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -201,6 +239,12 @@
       {
         "at": "2027-01-01T05:01:00Z",
         "views": 1026,
+        "likes": 5,
+        "replies": 0
+      },
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1030,
         "likes": 5,
         "replies": 0
       }
@@ -295,6 +339,12 @@
         "views": 1052,
         "likes": 4,
         "replies": 0
+      },
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1052,
+        "likes": 4,
+        "replies": 0
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -367,6 +417,12 @@
         "views": 1001,
         "likes": 5,
         "replies": 0
+      },
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1001,
+        "likes": 5,
+        "replies": 0
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -374,13 +430,13 @@
   {
     "id": "2026-12-31-hidden-phone-features",
     "postId": "post_487096e5a82e4df7",
-    "url": "",
+    "url": "https://www.youtube.com/watch?v=in78SxAwkgc",
     "title": "Your Phone May Have A Hidden Button 🤫 #shorts",
     "topic": "hidden phone features: back tap, space bar cursor, copy text from photo, document scanning",
     "hook": "curiosity gap",
     "privacy": "public",
-    "status": "scheduled",
-    "publishedAt": "2027-01-01T08:05:00Z",
+    "status": "published (public)",
+    "publishedAt": "2027-01-01T08:05:23Z",
     "stats": [],
     "notes": "First try (post_4064be3e17d4b8ab, 22:30 IST 2026-12-31) failed with youtube_daily_cap; same media rescheduled once for 13:35 IST 2027-01-01."
   },
@@ -540,6 +596,12 @@
         "views": 1065,
         "likes": 3,
         "replies": 0
+      },
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1065,
+        "likes": 3,
+        "replies": 0
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -637,6 +699,12 @@
     "stats": [
       {
         "at": "2026-12-31T21:02:00Z",
+        "views": 1216,
+        "likes": 7,
+        "replies": 0
+      },
+      {
+        "at": "2027-01-01T21:02:00Z",
         "views": 1216,
         "likes": 7,
         "replies": 0
@@ -740,6 +808,12 @@
         "views": 1017,
         "likes": 3,
         "replies": 0
+      },
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1017,
+        "likes": 3,
+        "replies": 0
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -747,7 +821,7 @@
   {
     "id": "2027-01-01-kael-duel",
     "postId": "post_c6b9963599c3a4a5",
-    "url": "",
+    "url": "https://www.youtube.com/watch?v=fiF21T6BBKU",
     "title": "Never Challenge Kael To A Duel ☕ #shorts",
     "topic": "Kael aura story #1: never challenge Kael to a duel",
     "hook": "stop / warning (Never ___)",
@@ -755,8 +829,8 @@
     "music": "aura-silent-storm",
     "paletteStart": 7,
     "privacy": "public",
-    "status": "scheduled",
-    "publishedAt": "2027-01-01T09:00:00Z",
+    "status": "published (public)",
+    "publishedAt": "2027-01-01T09:01:27Z",
     "stats": [],
     "notes": "Scheduled for the 14:30 IST slot; 06:30 was skipped because uploads are blocked until 13:30 IST."
   },
@@ -770,7 +844,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-24T09:11:26.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1039,
+        "likes": 10,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -783,7 +864,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-24T09:00:33.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1153,
+        "likes": 12,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -796,7 +884,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-23T10:00:48.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 4,
+        "likes": 1,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -809,7 +904,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-23T10:42:19.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1,
+        "likes": 1,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -822,7 +924,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-23T09:30:31.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 546,
+        "likes": 5,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -835,7 +944,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-23T09:00:30.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 216,
+        "likes": 5,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -848,7 +964,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-23T08:33:06.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 618,
+        "likes": 4,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -861,7 +984,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-22T14:02:54.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1038,
+        "likes": 5,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -874,7 +1004,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-22T13:46:05.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 1325,
+        "likes": 5,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -887,7 +1024,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-21T15:01:18.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 5,
+        "likes": 1,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -900,7 +1044,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-21T14:43:05.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 937,
+        "likes": 5,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -913,7 +1064,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-21T14:01:32.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 209,
+        "likes": 5,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -926,7 +1084,14 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-21T13:31:17.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 159,
+        "likes": 2,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
@@ -939,12 +1104,19 @@
     "privacy": "public",
     "status": "published (public)",
     "publishedAt": "2026-12-20T15:31:24.000Z",
-    "stats": [],
+    "stats": [
+      {
+        "at": "2027-01-01T21:02:00Z",
+        "views": 6,
+        "likes": 1,
+        "replies": 0
+      }
+    ],
     "notes": "Not made by the studio; added from Uplika list_posts."
   },
   {
     "id": "2027-01-01-ai-counting-letters",
-    "postId": "post_7988fb14ef0850db",
+    "postId": "post_b0889dcba359096b",
     "url": "",
     "title": "Why AI Can Fail At Counting Letters 🍓 #shorts",
     "topic": "why AI chatbots stumble at counting letters (tokens)",
@@ -953,8 +1125,23 @@
     "paletteStart": 3,
     "privacy": "public",
     "status": "scheduled",
-    "publishedAt": "2027-01-01T17:00:00Z",
+    "publishedAt": "2027-01-02T08:05:00Z",
     "stats": [],
-    "notes": "22:30 IST slot."
+    "notes": "First upload (post_7988fb14ef0850db, 2027-01-01T17:00Z) failed with youtube_daily_cap; rescheduled once for 2027-01-02T08:05Z."
+  },
+  {
+    "id": "2027-01-02-kael-fog",
+    "postId": "post_da7730b97b4580ba",
+    "url": "",
+    "title": "Never Follow Kael Into The Fog 🌫️ #shorts",
+    "topic": "Kael aura story #2: never follow Kael into the fog",
+    "hook": "stop / warning (Never ___)",
+    "privacy": "public",
+    "status": "scheduled",
+    "publishedAt": "2027-01-02T09:00:00Z",
+    "voiceStyle": "aura",
+    "paletteStart": 0,
+    "stats": [],
+    "notes": "Video re-encoded to 28 MB before hosting (render was 107 MB)."
   }
 ]
