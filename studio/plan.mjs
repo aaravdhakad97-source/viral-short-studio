@@ -10,15 +10,18 @@ export function validatePlan(plan) {
     const show = String(s?.show || '').replace(/\s+/g, ' ').trim();
     if (!say) fail(`scene ${i + 1} has nothing to say.`);
     if (!show || show.length > 48) fail(`scene ${i + 1} needs on-screen text of 1 to 48 characters.`);
-    return { say, show };
+    return s?.art ? { say, show, art: s.art } : { say, show };
   });
   const words = scenes.reduce((n, s) => n + s.say.split(' ').length, 0);
   if (words > 170) fail(`the narration has ${words} words; keep it under 170 so the Short stays under a minute.`);
   const music = plan.music ?? null;
   if (music !== null && !/^[a-z0-9-]+$/.test(String(music))) fail('music must be a track name from studio/music, like "aura-cold-steps", or left out.');
+  const look = plan.look ?? 'tech';
+  if (!['tech', 'kael'].includes(look)) fail('look must be "tech" or "kael".');
+  for (const s of scenes) if (s.art != null && (typeof s.art !== 'object' || Array.isArray(s.art))) fail('a scene\'s art must be an object, like {"icon": "phone"}.');
   const voiceStyle = plan.voiceStyle ?? 'natural';
   if (!['natural', 'cartoon', 'aura'].includes(voiceStyle)) fail('voiceStyle must be "natural", "cartoon" or "aura".');
-  return { ...plan, title, scenes, voiceStyle, music, paletteStart: Number.isInteger(plan.paletteStart) ? plan.paletteStart : 0 };
+  return { ...plan, title, scenes, look, voiceStyle, music, paletteStart: Number.isInteger(plan.paletteStart) ? plan.paletteStart : 0 };
 }
 
 // Caption chunks of up to 3 words or about 14 letters, breaking after punctuation.

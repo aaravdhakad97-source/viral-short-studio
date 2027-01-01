@@ -9,6 +9,7 @@ Write `episodes/<id>/plan.json` (the Video Maker's input):
   "title": "draft title", "description": "draft", "tags": [],
   "trend": "one line from the brief's evidence",
   "paletteStart": 0,
+  "look": "tech",
   "voiceStyle": "natural",
   "scenes": [ { "show": "on-screen text, max 48 characters", "say": "what the voice says" } ]
 }
@@ -24,3 +25,16 @@ Rules:
 - Pick `paletteStart` (0 to 7) different from the last video in `log/history.json`.
 - Pick `voiceStyle`: `"natural"` (a realistic human-sounding narrator) for facts, safety, news and how-tos; `"cartoon"` (a higher, playful character voice) for funny, light or "weird fact" topics. Write cartoon scripts with more energy and exclamations. Log the style in `history.json` so the Analyst can compare which one gets more views.
 - Kael aura stories (series/kael.md) use `"voiceStyle": "aura"` (deep, slow storyteller) and `"music"`: `"aura-silent-storm"` or `"aura-cold-steps"`. Leave `music` out for tech Shorts unless a calm bed fits. Only tracks in studio/music (our own, made by studio/make-music.sh) may be used.
+
+## Scene art (every scene gets drawn artwork, never a plain screen)
+
+Set `"look"`: `"tech"` for tech Shorts, `"kael"` for Kael stories. Give every scene an `"art"` object that matches what the narrator says in it:
+
+- **tech:** `{"icon": "..."}`, one of phone, chip, chat, sparkle, lock, camera, bolt, battery, wifi, eye, globe, search, warning, question, keyboard. Pick the icon that shows the scene's idea (a password tip gets `lock`, a photo trick gets `camera`). Vary icons between scenes.
+- **kael:** `{"set": "...", "kael": "...", "aura": "...", "prop": "...", "champion": false}`
+  - `set`: mountain, court, tavern, forest, cliff, village, camp (the place in the story)
+  - `kael`: center (hero shot), left, right, sit (behind a table), far (small, in the distance), none (show only the prop)
+  - `aura`: blue (calm), gold (warm, winning), red (tension)
+  - `prop`: cup, cards, handle (his wooden sword handle close up), candles, none
+  - `champion: true` draws an armoured opponent with a raised sword (Kael stands on the right)
+  - Open on a hero shot (`center`), put the reveal on a close-up prop or a `red` aura, and end on `far` with `gold`.

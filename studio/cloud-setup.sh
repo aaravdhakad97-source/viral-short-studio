@@ -14,6 +14,8 @@ fi
 ffmpeg -hide_banner -filters 2>/dev/null | grep drawtext >/dev/null || { echo "This FFmpeg has no drawtext filter"; exit 1; }
 
 python3 -c "import piper" 2>/dev/null || pip install -q piper-tts || pip install -q --break-system-packages piper-tts
+# Pillow draws the scene artwork (studio/art.py)
+python3 -c "import PIL" 2>/dev/null || pip install -q pillow || pip install -q --break-system-packages pillow
 
 VOICE="$(node -e "console.log(require('./channel.json').piperVoice || 'en_US-libritts_r-medium')")"
 mkdir -p studio/voices
@@ -31,4 +33,5 @@ if [ ! -s studio/fonts/ArchivoBlack-Regular.ttf ]; then
     "https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf"
 fi
 
+python3 -c "import PIL" || { echo "Pillow is missing: scene art will fall back to plain backgrounds"; }
 echo "cloud setup ok: $(ffmpeg -version | head -1)"

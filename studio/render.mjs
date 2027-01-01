@@ -72,26 +72,61 @@ async function speakAll(pairs, jobsFile, channel, style) {
   }
 }
 
-function sceneFilter({ index, heading, chunks, total, offset, length }) {
+// Background: drawn scene art (studio/art.py, dark edges already drawn in) with a slow camera push, floating particles and grain.
+// Without art (Pillow missing) it falls back to the moving gradient.
+function sceneFilter({ index, heading, chunks, total, offset, length, art, look }) {
+  const frames = Math.ceil(length * FPS) + 2;
+  const parts = [];
+  if (art) {
+    const zoom = index % 2 ? `max(1.0,1.16-0.0007*on)` : `min(1.0+0.0008*on,1.3)`;
+    const drift = index % 2 ? `+sin(on/45)*18` : '';
+    parts.push(`[0]zoompan=z='${zoom}':x='iw/2-(iw/zoom/2)${drift}':y='ih/2-(ih/zoom/2)':d=${frames}:s=${W}x${H}:fps=${FPS},format=yuv420p[cam]`);
+    parts.push(`[cam][3]overlay=x=0:y='-mod(t*${look === 'kael' ? 55 : 80},${H})':shortest=1:format=yuv420,noise=alls=7:allf=t[bg0]`);
+    parts.push(`[bg0][1]overlay=x='-W+W*(${offset.toFixed(3)}+t)/${total.toFixed(3)}':y=${H - 36}:eval=frame[bg]`);
+  } else {
+    parts.push(`[0][1]overlay=x='-W+W*(${offset.toFixed(3)}+t)/${total.toFixed(3)}':y=${H - 36}:eval=frame[bg]`);
+  }
   const fade = start => `alpha='min(1,max(0,(t-${start.toFixed(2)})*6))'`;
-  const parts = [`[0][1]overlay=x='-W+W*(${offset.toFixed(3)}+t)/${total.toFixed(3)}':y=${H - 36}:eval=frame[bg]`];
+  const slide = (y, start) => `y='${y}+36*(1-min(1,max(0,(t-${start.toFixed(2)})*6)))'`;
   let last = 'bg';
-  const lines = wrapLines(heading, index === 0 ? 13 : 16);
-  const size = index === 0 ? 124 : 104;
+  const lines = wrapLines(heading, look === 'kael' ? 18 : index === 0 ? 13 : 16);
+  const size = index === 0 ? (look === 'kael' ? 112 : 124) : 104;
+  const headColor = look === 'kael' ? '0xF3E6C8' : 'white';
   lines.forEach((_, i) => {
     const next = 'h' + i;
-    parts.push(`[${last}]drawtext=fontfile=${FONT}:textfile=head-${i}.txt:expansion=none:fontsize=${size}:fontcolor=white:borderw=10:bordercolor=black@0.85:x=(w-text_w)/2:y=${360 + i * (size + 24)}:${fade(0)}[${next}]`);
+    parts.push(`[${last}]drawtext=fontfile=${FONT}:textfile=head-${i}.txt:expansion=none:fontsize=${size}:fontcolor=${headColor}:borderw=10:bordercolor=black@0.85:shadowcolor=black@0.6:shadowx=0:shadowy=8:x=(w-text_w)/2:${slide(300 + i * (size + 24), i * 0.08)}:${fade(i * 0.08)}[${next}]`);
     last = next;
   });
   chunks.forEach((chunk, i) => {
     const next = 'c' + i;
     const color = i % 2 ? ACCENT : 'white';
-    parts.push(`[${last}]drawtext=fontfile=${FONT}:textfile=cap-${i}.txt:expansion=none:fontsize=${captionSize(chunk.text)}:fontcolor=${color}:borderw=9:bordercolor=black:x=(w-text_w)/2:y=1240:enable='between(t,${chunk.start.toFixed(2)},${chunk.end.toFixed(2)})':${fade(chunk.start)}[${next}]`);
+    parts.push(`[${last}]drawtext=fontfile=${FONT}:textfile=cap-${i}.txt:expansion=none:fontsize=${captionSize(chunk.text)}:fontcolor=${color}:borderw=10:bordercolor=black:shadowcolor=black@0.7:shadowx=0:shadowy=6:x=(w-text_w)/2:${slide(1300, chunk.start)}:enable='between(t,${chunk.start.toFixed(2)},${chunk.end.toFixed(2)})':${fade(chunk.start)}[${next}]`);
     last = next;
   });
-  parts.push(`[${last}]format=yuv420p[v]`);
+  parts.push(`[${last}]fade=t=in:st=0:d=${index === 0 ? 0.35 : 0.18}${index === 0 && look === 'kael' ? ':color=white' : ''},format=yuv420p[v]`);
   parts.push(`[2]apad=whole_dur=${length.toFixed(3)}[a]`);
   return parts.join(';\n');
+}
+
+// Draw every scene's artwork in one go. Returns false (and the gradient look is used) if Pillow is missing.
+async function drawArt(plan, work) {
+  const spec = { look: plan.look, palette: plan.paletteStart, font: join(root, 'studio', 'fonts', FONT_FILE),
+    scenes: plan.scenes.map(s => ({ show: s.show, say: s.say, art: s.art || null })) };
+  await writeFile(join(work, 'art-spec.json'), JSON.stringify(spec));
+  try {
+    await run(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
+      [join(root, 'studio', 'art.py'), join(work, 'art-spec.json'), join(work, 'art')], { timeout: 600000 });
+    return true;
+  } catch (e) {
+    console.error('Scene art failed, using plain backgrounds: ' + (e.stderr || e.message).toString().trim().split('\n').pop());
+    return false;
+  }
+}
+
+async function pool(jobs, size) {
+  let next = 0;
+  const worker = async () => { while (next < jobs.length) await jobs[next++](); };
+  await Promise.all(Array.from({ length: Math.min(size, jobs.length) }, worker));
 }
 
 export async function render(id) {
@@ -117,29 +152,34 @@ export async function render(id) {
   const total = scenes.reduce((sum, s) => sum + s.voice + 0.25, 0);
   if (total > channel.maxSeconds) throw new Error(`The narration runs ${total.toFixed(1)} s; the limit is ${channel.maxSeconds} s. Shorten the script.`);
 
+  const art = await drawArt(plan, work);
   let offset = 0;
-  const clips = [];
+  const clips = [], jobs = [];
   for (const [i, scene] of scenes.entries()) {
     const length = scene.voice + 0.25;
     const sceneDir = join(work, 'scene-' + i);
     await mkdir(sceneDir, { recursive: true });
-    const lines = wrapLines(scene.show, i === 0 ? 13 : 16);
+    const lines = wrapLines(scene.show, plan.look === 'kael' ? 18 : i === 0 ? 13 : 16);
     for (const [k, line] of lines.entries()) await writeFile(join(sceneDir, `head-${k}.txt`), line);
     const chunks = timeChunks(chunkWords(scene.say), scene.voice);
     for (const [k, chunk] of chunks.entries()) await writeFile(join(sceneDir, `cap-${k}.txt`), chunk.text);
-    await writeFile(join(sceneDir, 'filter.txt'), sceneFilter({ index: i, heading: scene.show, chunks, total, offset, length }));
+    await writeFile(join(sceneDir, 'filter.txt'), sceneFilter({ index: i, heading: scene.show, chunks, total, offset, length, art, look: plan.look }));
     const [c0, c1] = PALETTES[(plan.paletteStart + i) % PALETTES.length];
     const clip = join(work, `scene-${i}.mp4`);
-    await run(ffmpeg, ['-v', 'error', '-y',
-      '-f', 'lavfi', '-i', `gradients=s=${W}x${H}:c0=${c0}:c1=${c1}:speed=0.015:r=${FPS}:d=${length.toFixed(3)}`,
+    const background = art
+      ? ['-i', join(work, 'art', `scene-${i}.png`)]
+      : ['-f', 'lavfi', '-i', `gradients=s=${W}x${H}:c0=${c0}:c1=${c1}:speed=0.015:r=${FPS}:d=${length.toFixed(3)}`];
+    const particles = art ? ['-loop', '1', '-t', length.toFixed(3), '-i', join(work, 'art', 'particles.png')] : [];
+    jobs.push(async () => run(ffmpeg, ['-v', 'error', '-y', ...background,
       '-f', 'lavfi', '-i', `color=c=${ACCENT}:s=${W}x36:r=${FPS}:d=${length.toFixed(3)}`,
-      '-i', scene.wav,
+      '-i', scene.wav, ...particles,
       await filterFileOption(), 'filter.txt', '-map', '[v]', '-map', '[a]', '-t', length.toFixed(3),
       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-r', String(FPS),
-      '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2', clip], { cwd: sceneDir, timeout: 300000 });
+      '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2', clip], { cwd: sceneDir, timeout: 600000 }));
     clips.push(clip);
     offset += length;
   }
+  await pool(jobs, Number(process.env.STUDIO_JOBS_AT_ONCE) || 3);
 
   await writeFile(join(work, 'clips.txt'), clips.map(c => `file '${c.replace(/\\/g, '/')}'`).join('\n'));
   const out = join(dir, 'short.mp4');
@@ -161,7 +201,7 @@ export async function render(id) {
       '-shortest', '-movflags', '+faststart', out], { timeout: 300000 });
   }
   await run(ffmpeg, ['-v', 'error', '-y', '-ss', '0.8', '-i', out, '-frames:v', '1', '-q:v', '3', join(dir, 'thumbnail.jpg')]);
-  const report = { id, seconds: Number((await duration(out)).toFixed(2)), scenes: scenes.length, width: W, height: H, renderedAt: new Date().toISOString() };
+  const report = { id, look: plan.look, art, seconds: Number((await duration(out)).toFixed(2)), scenes: scenes.length, width: W, height: H, renderedAt: new Date().toISOString() };
   await writeFile(join(dir, 'render.json'), JSON.stringify(report, null, 2));
   if (!channel.keepWorkFiles) await rm(work, { recursive: true, force: true });
   return report;

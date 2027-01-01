@@ -51,3 +51,11 @@ test('music is optional and must be a plain track name', () => {
   assert.equal(validatePlan({ title: 'ok', scenes: three, music: 'aura-cold-steps' }).music, 'aura-cold-steps');
   assert.throws(() => validatePlan({ title: 'ok', scenes: three, music: '../secret' }), /music/);
 });
+
+test('look and scene art pass through; bad values are refused', () => {
+  const p = validatePlan({ title: 'ok', look: 'kael', scenes: [{ show: 'A', say: 'One.', art: { set: 'court' } }, scene('Two.'), scene('Three.')] });
+  assert.equal(p.look, 'kael');
+  assert.deepEqual(p.scenes[0].art, { set: 'court' });
+  assert.equal(validatePlan({ title: 'ok', scenes: [scene('One.'), scene('Two.'), scene('Three.')] }).look, 'tech');
+  assert.throws(() => validatePlan({ title: 'ok', look: 'anime', scenes: [scene('One.'), scene('Two.'), scene('Three.')] }), /look/);
+});
