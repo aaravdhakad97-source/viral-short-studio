@@ -18,6 +18,8 @@ Our own original character for the daily aura slot. Every Kael Short is a tiny l
 
 **Image prompt (for the character reference):** cinematic portrait of a tall lean wanderer in his late 20s, calm grey eyes, short ash-black hair over his forehead, long worn charcoal coat with a high collar, dark red scarf covering the lower half of his face, plain wooden sword handle over his shoulder, silver ring on his left thumb, misty mountain pass at dusk, cold blue light with a warm rim light, photorealistic, shallow depth of field, 9:16.
 
+**Realistic look (approved direction):** `series/kael-ref.png` is the reference picture of Kael. Every realistic picture or clip of him starts from it, so his face, hair, coat, scarf and sword stay the same. A scene uses real footage with `"footage": "shot-1.mp4"` (a clip or picture in the episode folder, or a picture in series/).
+
 ## Sound
 - Narrator: `voiceStyle: "aura"` (deep, slow storyteller).
 - Music: `aura-silent-storm` for slow stories, `aura-cold-steps` for tense ones. Both are our own (studio/music/MUSIC.txt).

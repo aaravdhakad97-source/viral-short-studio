@@ -10,7 +10,9 @@ export function validatePlan(plan) {
     const show = String(s?.show || '').replace(/\s+/g, ' ').trim();
     if (!say) fail(`scene ${i + 1} has nothing to say.`);
     if (!show || show.length > 48) fail(`scene ${i + 1} needs on-screen text of 1 to 48 characters.`);
-    return s?.art ? { say, show, art: s.art } : { say, show };
+    const footage = s?.footage ?? null;
+    if (footage !== null && !/^[\w-]+\.(mp4|webm|mov|png|jpe?g|webp)$/i.test(String(footage))) fail(`scene ${i + 1}: footage must be a plain file name, like "shot-1.mp4".`);
+    return { say, show, ...(s?.art ? { art: s.art } : {}), ...(footage ? { footage } : {}) };
   });
   const words = scenes.reduce((n, s) => n + s.say.split(' ').length, 0);
   if (words > 170) fail(`the narration has ${words} words; keep it under 170 so the Short stays under a minute.`);

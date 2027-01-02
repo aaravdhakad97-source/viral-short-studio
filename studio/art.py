@@ -584,6 +584,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     look = spec.get('look', 'tech')
     for i, scene in enumerate(spec['scenes']):
+        if scene.get('skip'):  # this scene has real footage
+            continue
         rng = random.Random(f"{scene.get('show', '')}-{i}")
         previous = spec['scenes'][i - 1].get('_icon') if i else None
         img = kael_scene(scene, i, rng) if look == 'kael' else tech_scene(scene, i, rng, spec.get('palette', 0), spec['font'], previous)

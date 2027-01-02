@@ -19,3 +19,5 @@ If the upload fails, stop and report the error. Retry once at most.
 ## When Uplika says `youtube_daily_cap`
 
 Uplika's YouTube upload limit is shared by all its users and refills at midnight Pacific time (08:00 UTC). Don't retry right away: publish the same media again with `scheduledAt` set to 08:05 UTC the next morning, log it as scheduled, and tell the owner. A later run fills in `url` and `publishedAt` with `get_post`.
+
+If any scene uses realistic `footage` (AI-made people or places), set `containsSyntheticMedia: true` in the YouTube options: YouTube requires realistic AI content to be labelled.

@@ -59,3 +59,9 @@ test('look and scene art pass through; bad values are refused', () => {
   assert.equal(validatePlan({ title: 'ok', scenes: [scene('One.'), scene('Two.'), scene('Three.')] }).look, 'tech');
   assert.throws(() => validatePlan({ title: 'ok', look: 'anime', scenes: [scene('One.'), scene('Two.'), scene('Three.')] }), /look/);
 });
+
+test('footage is a plain file name and passes through', () => {
+  const rest = [scene('Two.'), scene('Three.')];
+  assert.equal(validatePlan({ title: 'ok', scenes: [{ show: 'A', say: 'One.', footage: 'shot-1.mp4' }, ...rest] }).scenes[0].footage, 'shot-1.mp4');
+  assert.throws(() => validatePlan({ title: 'ok', scenes: [{ show: 'A', say: 'One.', footage: '../x.mp4' }, ...rest] }), /footage/);
+});
