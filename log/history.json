@@ -15,6 +15,12 @@
         "views": 7,
         "likes": 1,
         "replies": 0
+      },
+      {
+        "at": "2027-01-02T05:01:00Z",
+        "views": 8,
+        "likes": 1,
+        "replies": 0
       }
     ],
     "notes": "Custom thumbnail not applied: channel not verified. Made-for-kids not set on video."
@@ -32,6 +38,12 @@
     "stats": [
       {
         "at": "2027-01-01T21:02:00Z",
+        "views": 795,
+        "likes": 3,
+        "replies": 0
+      },
+      {
+        "at": "2027-01-02T05:01:00Z",
         "views": 795,
         "likes": 3,
         "replies": 0
@@ -67,6 +79,12 @@
         "views": 746,
         "likes": 10,
         "replies": 0
+      },
+      {
+        "at": "2027-01-02T05:01:00Z",
+        "views": 746,
+        "likes": 10,
+        "replies": 0
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -99,6 +117,12 @@
         "views": 1411,
         "likes": 10,
         "replies": 1
+      },
+      {
+        "at": "2027-01-02T05:01:00Z",
+        "views": 1428,
+        "likes": 11,
+        "replies": 1
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -128,6 +152,12 @@
       },
       {
         "at": "2027-01-01T21:02:00Z",
+        "views": 597,
+        "likes": 3,
+        "replies": 0
+      },
+      {
+        "at": "2027-01-02T05:01:00Z",
         "views": 597,
         "likes": 3,
         "replies": 0
@@ -189,6 +219,12 @@
         "views": 790,
         "likes": 3,
         "replies": 0
+      },
+      {
+        "at": "2027-01-02T05:01:00Z",
+        "views": 790,
+        "likes": 3,
+        "replies": 0
       }
     ],
     "notes": "Not made by the studio; added from Uplika list_posts."
@@ -245,6 +281,12 @@
       {
         "at": "2027-01-01T21:02:00Z",
         "views": 1030,
+        "likes": 5,
+        "replies": 0
+      },
+      {
+        "at": "2027-01-02T05:01:00Z",
+        "views": 1032,
         "likes": 5,
         "replies": 0
       }
@@ -1143,5 +1185,20 @@
     "paletteStart": 0,
     "stats": [],
     "notes": "Video re-encoded to 28 MB before hosting (render was 107 MB)."
+  },
+  {
+    "id": "2027-01-02-overnight-charging-myth",
+    "postId": "post_08456b69c1f67b3c",
+    "url": "",
+    "title": "Charging Overnight Isn't The Real Battery Killer 🔋 #shorts",
+    "topic": "phone battery myth: does charging overnight ruin it",
+    "hook": "surprising claim (myth bust)",
+    "voiceStyle": "natural",
+    "paletteStart": 5,
+    "privacy": "public",
+    "status": "scheduled",
+    "publishedAt": "2027-01-02T17:00:00Z",
+    "stats": [],
+    "notes": "22:30 IST slot. Re-encoded to 33 MB before hosting."
   }
 ]

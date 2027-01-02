@@ -1,0 +1,75 @@
+{
+  "title": "Charging Overnight Isn't The Real Battery Killer 🔋 #shorts",
+  "description": "Is charging overnight really bad for your phone? What actually wears the battery, and one setting worth checking.\nSettings vary by phone model and software.\n\nNarration is an AI voice.\n\n#phonetips #battery #techmyths #iphone #shorts\nVoice: Piper, trained on LibriTTS-R (CC BY 4.0).",
+  "tags": [
+    "is charging overnight bad",
+    "phone battery myths",
+    "battery health tips",
+    "80 percent charge limit",
+    "optimized battery charging",
+    "android battery tips",
+    "iphone battery tips"
+  ],
+  "trend": "Overnight-charging myth Shorts pulled views far above channel size this week.",
+  "paletteStart": 5,
+  "look": "tech",
+  "voiceStyle": "natural",
+  "scenes": [
+    {
+      "show": "Overnight charging? Not the villain",
+      "say": "Charging your phone overnight is probably not what's killing your battery.",
+      "art": {
+        "icon": "battery"
+      }
+    },
+    {
+      "show": "It stops at full",
+      "say": "Modern phones stop pulling in charge once they're full. They don't just keep stuffing it in.",
+      "art": {
+        "icon": "bolt"
+      }
+    },
+    {
+      "show": "The real enemy: heat",
+      "say": "The bigger enemy is heat. So don't charge it under your pillow or a blanket.",
+      "art": {
+        "icon": "warning"
+      }
+    },
+    {
+      "show": "Hot? Take the case off",
+      "say": "And if it gets hot while charging, try taking the case off.",
+      "art": {
+        "icon": "phone"
+      }
+    },
+    {
+      "show": "100% all night adds wear",
+      "say": "One catch: sitting at a hundred percent for hours does add some wear.",
+      "art": {
+        "icon": "question"
+      }
+    },
+    {
+      "show": "Check battery settings",
+      "say": "So check your battery settings. Many phones can delay that last bit, or stop at eighty percent.",
+      "art": {
+        "icon": "search"
+      }
+    },
+    {
+      "show": "No need to hit zero",
+      "say": "And you don't need to drain it to zero first. That habit is from older batteries.",
+      "art": {
+        "icon": "sparkle"
+      }
+    },
+    {
+      "show": "Where does yours charge?",
+      "say": "So, where does your phone sleep tonight? Follow for more tech myths.",
+      "art": {
+        "icon": "eye"
+      }
+    }
+  ]
+}

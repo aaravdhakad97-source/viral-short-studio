@@ -1,0 +1,45 @@
+{
+  "topic": "Phone battery myth: does charging overnight ruin it?",
+  "angle": "Nearly everyone has heard it; the surprise is that heat is the bigger thing to watch.",
+  "evidence": [
+    {
+      "title": "\u00bfCargar el celular TODA la noche lo arruina?",
+      "views": 109346,
+      "subscribers": 1310,
+      "url": "https://www.youtube.com/watch?v=ed5U7f6Pw1Q"
+    },
+    {
+      "title": "STOP! 3 Battery Myths You Still Believe",
+      "views": 1377,
+      "subscribers": 4,
+      "url": "https://www.youtube.com/watch?v=2AI2RBGOi80"
+    },
+    {
+      "title": "This kills your battery, not your charger",
+      "views": 1028,
+      "subscribers": 9,
+      "url": "https://www.youtube.com/watch?v=B059ZIkZuJc"
+    }
+  ],
+  "keyFacts": [
+    "Modern phones stop charging when the battery is full, so overnight charging on a sound charger is generally fine (Apple support)",
+    "Heat wears lithium-ion batteries; Apple advises removing certain cases if the phone gets hot while charging",
+    "Sitting at 100 percent for a long time adds wear; many phones have optimized or adaptive charging",
+    "Many newer phones offer an 80 percent charge limit (availability depends on model and software)",
+    "Modern lithium-ion phone batteries do not need to be fully drained before charging"
+  ],
+  "avoid": [
+    "lifespan percentages or years",
+    "claims that every phone has these settings"
+  ],
+  "sources": [
+    "https://support.apple.com/en-gb/105105"
+  ],
+  "hooks": [
+    "Charging overnight isn't the real battery killer.",
+    "Your phone stops charging before you wake up.",
+    "You're probably blaming the wrong thing for battery wear.",
+    "Stop draining your phone to zero.",
+    "3 battery myths you might still believe."
+  ]
+}
