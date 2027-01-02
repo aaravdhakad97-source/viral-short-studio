@@ -15,7 +15,7 @@ The owner wants every video to have the best possible chance of going viral. Nob
 6. **Packager** (`agents/packager.md`): final title, description, tags and thumbnail in `plan.json`.
 7. **Quality Checker** (`agents/quality-checker.md`): write `episodes/<id>/check.json`. If it fails, fix and re-check once; if it still fails, stop and report.
 8. **Publisher** (`agents/publisher.md`): upload with Uplika, then append to `log/history.json`.
-9. **Save the state.** Commit `log/` and the episode's text files (`brief.json`, `plan.json`, `check.json`, `render.json`; never the video: videos only go to the `claude/media` branch through `studio/host-media.sh`) and push them, so the next run remembers.
+9. **Save the state.** Commit `log/` and the episode's text files (`brief.json`, `plan.json`, `check.json`, `render.json`), plus `series/shots.json` and `series/kael.md` if they changed (never the video: videos only go to the `claude/media` branch through `studio/host-media.sh`) and push them, so the next run remembers.
 10. **Report** to the owner in 3 lines: what was published (title + link), why this topic, what the Analyst learned.
 
 Episode id format: `YYYY-MM-DD-short-slug` (lowercase, hyphens, no spaces).

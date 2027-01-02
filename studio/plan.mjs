@@ -19,12 +19,14 @@ export function validatePlan(plan) {
       if (motion.weather && !['snow', 'embers', 'rain', 'dust', 'none'].includes(motion.weather)) fail(`scene ${i + 1}: unknown weather.`);
       if (motion.crop && !(Array.isArray(motion.crop) && motion.crop.length === 3 && motion.crop.every(n => n >= 0 && n <= 1))) fail(`scene ${i + 1}: crop is three numbers from 0 to 1.`);
     }
-    return { say, show, ...(motion ? { motion } : {}), ...(s?.art ? { art: s.art } : {}), ...(footage ? { footage } : {}) };
+    const hold = s?.hold ?? 0;
+    if (typeof hold !== 'number' || !(hold >= 0 && hold <= 4)) fail(`scene ${i + 1}: hold is 0 to 4 seconds.`);
+    return { say, show, ...(hold ? { hold } : {}), ...(s?.reveal ? { reveal: true } : {}), ...(motion ? { motion } : {}), ...(s?.art ? { art: s.art } : {}), ...(footage ? { footage } : {}) };
   });
   const words = scenes.reduce((n, s) => n + s.say.split(' ').length, 0);
   if (words > 170) fail(`the narration has ${words} words; keep it under 170 so the Short stays under a minute.`);
   const music = plan.music ?? null;
-  if (music !== null && !/^[a-z0-9-]+$/.test(String(music))) fail('music must be a track name from studio/music, like "aura-cold-steps", or left out.');
+  if (music !== null && !/^[a-z0-9-]+$/.test(String(music))) fail('music must be a track name from studio/music, like "aura-cold-steps", or "score" for its own film music, or left out.');
   const look = plan.look ?? 'tech';
   if (!['tech', 'kael'].includes(look)) fail('look must be "tech" or "kael".');
   for (const s of scenes) if (s.art != null && (typeof s.art !== 'object' || Array.isArray(s.art))) fail('a scene\'s art must be an object, like {"icon": "phone"}.');
@@ -34,12 +36,14 @@ export function validatePlan(plan) {
 }
 
 // Caption chunks of up to 3 words or about 14 letters, breaking after punctuation.
-export function chunkWords(text) {
+// Pop captions are 2 or 3 words; film subtitles (words 7, letters 28) show whole phrases.
+export function chunkWords(text, words = 3, letters = 14) {
   const chunks = [];
   let current = [];
   for (const word of text.split(' ')) {
+    if (letters > 14 && current.length && [...current, word].join(' ').length > letters) { chunks.push(current.join(' ')); current = []; }
     current.push(word);
-    if (current.length === 3 || current.join(' ').length >= 14 || /[.,!?;:]$/.test(word)) { chunks.push(current.join(' ')); current = []; }
+    if (current.length === words || current.join(' ').length >= letters || /[.,!?;:]$/.test(word)) { chunks.push(current.join(' ')); current = []; }
   }
   if (current.length) chunks.push(current.join(' '));
   return chunks;

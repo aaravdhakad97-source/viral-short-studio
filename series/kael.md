@@ -22,7 +22,7 @@ Our own original character for the daily aura slot. Every Kael Short is a tiny l
 
 ## Sound
 - Narrator: `voiceStyle: "aura"` (deep, slow storyteller).
-- Music: `aura-silent-storm` for slow stories, `aura-cold-steps` for tense ones. Both are our own (studio/music/MUSIC.txt).
+- Music: always `"music": "score"` (our own composer, studio/compose.py: dark build-up, silence, then a heavy drop on the reveal). The older tracks `aura-silent-storm` and `aura-cold-steps` are spares. Both are our own (studio/music/MUSIC.txt).
 
 ## Rules
 - Original stories only. Don't copy other creators' characters, lines, music or plots, even with changes.

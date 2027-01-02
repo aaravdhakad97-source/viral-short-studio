@@ -75,3 +75,18 @@ test('motion is checked and needs footage', () => {
   assert.throws(() => validatePlan(plan({ crop: [0.5, 2] })), /crop/);
   assert.throws(() => validatePlan(plan({ move: 'push' }, null)), /footage/);
 });
+
+test('film pacing: hold is checked, reveal passes through', () => {
+  const rest = [scene('Two.'), scene('Three.')];
+  const out = validatePlan({ title: 'ok', music: 'score', scenes: [{ show: 'A', say: 'One.', hold: 1.5, reveal: true }, ...rest] });
+  assert.equal(out.scenes[0].hold, 1.5);
+  assert.equal(out.scenes[0].reveal, true);
+  assert.equal(out.music, 'score');
+  assert.throws(() => validatePlan({ title: 'ok', scenes: [{ show: 'A', say: 'One.', hold: 9 }, ...rest] }), /hold/);
+});
+
+test('film subtitles keep phrases together and fit the screen', () => {
+  const chunks = chunkWords('The champion drew his sword in front of the whole court, and smiled.', 7, 28);
+  assert.equal(chunks.join(' '), 'The champion drew his sword in front of the whole court, and smiled.');
+  assert.ok(chunks.length <= 4 && chunks.every(c => c.length <= 28));
+});

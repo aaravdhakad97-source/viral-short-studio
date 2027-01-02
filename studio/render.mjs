@@ -13,6 +13,7 @@ import { validatePlan, chunkWords, wrapLines, timeChunks, captionSize } from './
 const run = promisify(execFile);
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const W = 1080, H = 1920, FPS = 30;
+const FILM_BAR = 120; // black bars of a film frame, above and below
 const PALETTES = [
   ['0x0f2027', '0x2c5364'], ['0x8E2DE2', '0x4A00E0'], ['0xf12711', '0xf5af19'], ['0x11998e', '0x38ef7d'],
   ['0xfc466b', '0x3f5efb'], ['0x232526', '0x414345'], ['0xee0979', '0xff6a00'], ['0x1e3c72', '0x2a5298']
@@ -74,7 +75,8 @@ async function speakAll(pairs, jobsFile, channel, style) {
 
 // Background: drawn scene art (studio/art.py, dark edges already drawn in) with a slow camera push, floating particles and grain.
 // Without art (Pillow missing) it falls back to the moving gradient.
-function sceneFilter({ index, heading, chunks, total, offset, length, art, look, footage }) {
+function sceneFilter({ index, heading, chunks, total, offset, length, art, look, footage, reveal }) {
+  const film = look === 'kael' && Boolean(footage); // Kael's realistic scenes look like a film, not a comic
   const frames = Math.ceil(length * FPS) + 2;
   const parts = [];
   if (footage) {
@@ -83,8 +85,15 @@ function sceneFilter({ index, heading, chunks, total, offset, length, art, look,
     parts.push(footage.video
       ? `[0]setpts=${footage.slow.toFixed(4)}*(PTS-STARTPTS),framerate=fps=${FPS},${fill(W, H)},setsar=1,tpad=stop_mode=clone:stop_duration=${length.toFixed(3)},format=yuv420p[cam]`
       : `[0]${fill(1620, 2880)},zoompan=z='min(1.0+0.0009*on,1.3)':x='iw/2-(iw/zoom/2)':y='ih*0.36-(ih/zoom*0.36)':d=${frames}:s=${W}x${H}:fps=${FPS},format=yuv420p[cam]`);
-    parts.push(art && !footage.animated ? `[cam][3]overlay=x=0:y='-mod(t*55,${H})':shortest=1:format=yuv420,noise=alls=4:allf=t[bg0]` : `[cam]null[bg0]`);
-    parts.push(`[bg0][1]overlay=x='-W+W*(${offset.toFixed(3)}+t)/${total.toFixed(3)}':y=${H - 12}:eval=frame[bg]`);
+    parts.push(art && !footage.animated && !film ? `[cam][3]overlay=x=0:y='-mod(t*55,${H})':shortest=1:format=yuv420,noise=alls=4:allf=t[bg0]` : `[cam]null[bg0]`);
+    if (film) {
+      // On the reveal the music drops: the camera jolts and a short flash goes with it.
+      const jolt = reveal ? `scale=${W + 80}:-2,crop=${W}:${H}:x='40+34*exp(-5*t)*sin(t*61)':y='(ih-oh)/2+40*exp(-5*t)*sin(t*47)',` : '';
+      const grade = 'eq=contrast=1.07:saturation=0.95,colorbalance=rs=-0.01:bs=0.025:rh=0.05:bh=-0.04';
+      parts.push(`[bg0]${jolt}${grade}${footage.animated ? '' : ',vignette=PI/5'},drawbox=x=0:y=0:w=iw:h=${FILM_BAR}:color=black:t=fill,drawbox=x=0:y=ih-${FILM_BAR}:w=iw:h=${FILM_BAR}:color=black:t=fill[bg]`);
+    } else {
+      parts.push(`[bg0][1]overlay=x='-W+W*(${offset.toFixed(3)}+t)/${total.toFixed(3)}':y=${H - 12}:eval=frame[bg]`);
+    }
   } else if (art) {
     const zoom = index % 2 ? `max(1.0,1.16-0.0007*on)` : `min(1.0+0.0008*on,1.3)`;
     const drift = index % 2 ? `+sin(on/45)*18` : '';
@@ -108,11 +117,18 @@ function sceneFilter({ index, heading, chunks, total, offset, length, art, look,
   });
   chunks.forEach((chunk, i) => {
     const next = 'c' + i;
+    if (film) {
+      parts.push(`[${last}]drawtext=fontfile=${FONT}:textfile=cap-${i}.txt:expansion=none:fontsize=${Math.min(62, captionSize(chunk.text))}:fontcolor=0xF4EFE4:borderw=3:bordercolor=black@0.8:shadowcolor=black@0.8:shadowx=0:shadowy=4:x=(w-text_w)/2:y=1440:enable='between(t,${chunk.start.toFixed(2)},${chunk.end.toFixed(2)})':${fade(chunk.start)}[${next}]`);
+      last = next;
+      return;
+    }
     const color = i % 2 ? ACCENT : 'white';
     parts.push(`[${last}]drawtext=fontfile=${FONT}:textfile=cap-${i}.txt:expansion=none:fontsize=${captionSize(chunk.text)}:fontcolor=${color}:borderw=10:bordercolor=black:shadowcolor=black@0.7:shadowx=0:shadowy=6:x=(w-text_w)/2:${slide(footage ? 1420 : 1300, chunk.start)}:enable='between(t,${chunk.start.toFixed(2)},${chunk.end.toFixed(2)})':${fade(chunk.start)}[${next}]`);
     last = next;
   });
-  parts.push(`[${last}]fade=t=in:st=0:d=${index === 0 ? 0.35 : 0.18}${index === 0 && look === 'kael' ? ':color=white' : ''},format=yuv420p[v]`);
+  const open = film ? (reveal ? 'fade=t=in:st=0:d=0.22:color=white,' : index === 0 ? 'fade=t=in:st=0:d=0.4,' : '')
+    : `fade=t=in:st=0:d=${index === 0 ? 0.35 : 0.18}${index === 0 && look === 'kael' ? ':color=white' : ''},`;
+  parts.push(`[${last}]${open}format=yuv420p[v]`);
   parts.push(`[2]apad=whole_dur=${length.toFixed(3)}[a]`);
   return parts.join(';\n');
 }
@@ -147,10 +163,13 @@ async function animate(still, motion, length, work, i) {
   }
 }
 
+// The voice plus a short gap; "hold" adds seconds without words, so a strong shot can breathe like in a film.
+const sceneLength = scene => scene.voice + 0.25 + (scene.hold || 0);
+
 // A scene's own clip or photo: a plain file name in the episode folder, or in series/ for reusable character pictures.
 async function findFootage(scene, dir, length) {
   if (!scene.footage) return null;
-  const file = [join(dir, scene.footage), join(root, 'series', scene.footage)].find(f => existsSync(f));
+  const file = [join(dir, scene.footage), join(root, 'series', 'shots', scene.footage), join(root, 'series', scene.footage)].find(f => existsSync(f));
   if (!file) throw new Error(`Scene footage not found: ${scene.footage}`);
   const video = /\.(mp4|webm|mov)$/i.test(file);
   return { file, video, slow: video ? Math.min(1.6, Math.max(1, length / await duration(file))) : 1 };
@@ -182,29 +201,33 @@ export async function render(id) {
   await speakAll(pairs, join(work, 'voice-jobs.txt'), channel, style);
   const scenes = [];
   for (const [i, scene] of plan.scenes.entries()) scenes.push({ ...scene, wav: pairs[i][1], voice: await duration(pairs[i][1]) });
-  const total = scenes.reduce((sum, s) => sum + s.voice + 0.25, 0);
+  const total = scenes.reduce((sum, s) => sum + sceneLength(s), 0);
   if (total > channel.maxSeconds) throw new Error(`The narration runs ${total.toFixed(1)} s; the limit is ${channel.maxSeconds} s. Shorten the script.`);
 
   const art = await drawArt(plan, work);
   const jobsAtOnce = Number(process.env.STUDIO_JOBS_AT_ONCE) || 3;
   const shots = [];
   await pool(scenes.map((scene, i) => async () => {
-    const shot = await findFootage(scene, dir, scene.voice + 0.25);
-    const moving = shot && !shot.video ? await animate(shot.file, scene.motion || {}, scene.voice + 0.25, work, i) : null;
+    const shot = await findFootage(scene, dir, sceneLength(scene));
+    const moving = shot && !shot.video ? await animate(shot.file, scene.motion || {}, sceneLength(scene), work, i) : null;
     shots[i] = moving ? { file: moving, video: true, slow: 1, animated: true } : shot;
   }), jobsAtOnce);
+  const marked = scenes.findIndex(s => s.reveal);
+  const revealAt = marked >= 0 ? marked : scenes.length - 2;
+  const starts = [];
   let offset = 0;
   const clips = [], jobs = [];
   for (const [i, scene] of scenes.entries()) {
-    const length = scene.voice + 0.25;
+    const length = sceneLength(scene);
+    starts.push(offset);
     const sceneDir = join(work, 'scene-' + i);
     await mkdir(sceneDir, { recursive: true });
     const lines = wrapLines(scene.show, plan.look === 'kael' ? 18 : i === 0 ? 13 : 16);
     for (const [k, line] of lines.entries()) await writeFile(join(sceneDir, `head-${k}.txt`), line);
-    const chunks = timeChunks(chunkWords(scene.say), scene.voice);
+    const chunks = timeChunks(plan.look === 'kael' && shots[i] ? chunkWords(scene.say, 7, 28) : chunkWords(scene.say), scene.voice);
     for (const [k, chunk] of chunks.entries()) await writeFile(join(sceneDir, `cap-${k}.txt`), chunk.text);
     const footage = shots[i];
-    await writeFile(join(sceneDir, 'filter.txt'), sceneFilter({ index: i, heading: scene.show, chunks, total, offset, length, art, look: plan.look, footage }));
+    await writeFile(join(sceneDir, 'filter.txt'), sceneFilter({ index: i, heading: scene.show, chunks, total, offset, length, art, look: plan.look, footage, reveal: i === revealAt }));
     const [c0, c1] = PALETTES[(plan.paletteStart + i) % PALETTES.length];
     const clip = join(work, `scene-${i}.mp4`);
     const background = footage ? ['-i', footage.file] : art
@@ -224,7 +247,15 @@ export async function render(id) {
 
   await writeFile(join(work, 'clips.txt'), clips.map(c => `file '${c.replace(/\\/g, '/')}'`).join('\n'));
   const out = join(dir, 'short.mp4');
-  const music = plan.music ? join(root, 'studio', 'music', plan.music + '.mp3') : null;
+  // "score" writes this Short its own film music, with the drop exactly on the reveal (studio/compose.py).
+  const scored = plan.music === 'score';
+  const score = join(work, 'score.wav');
+  if (scored) {
+    const seed = [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7);
+    await run(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
+      [join(root, 'studio', 'compose.py'), score, offset.toFixed(3), starts[revealAt].toFixed(3), String(seed), starts.slice(1).map(s => s.toFixed(3)).join(',')], { timeout: 300000 });
+  }
+  const music = scored ? score : plan.music ? join(root, 'studio', 'music', plan.music + '.mp3') : null;
   if (music && !existsSync(music)) throw new Error(`No music track studio/music/${plan.music}.mp3. Run: bash studio/make-music.sh`);
   const joined = music ? join(work, 'joined.mp4') : out;
   await run(ffmpeg, ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', join(work, 'clips.txt'), '-c', 'copy', '-movflags', '+faststart', joined]);
@@ -233,9 +264,9 @@ export async function render(id) {
     const end = offset;
     const mix = [
       '[0:a]asplit=2[voice][key]',
-      `[1:a]volume=${(channel.musicVolume ?? 0.45).toFixed(2)},atrim=0:${end.toFixed(3)},afade=t=out:st=${Math.max(0, end - 1.5).toFixed(3)}:d=1.5[bed]`,
-      '[bed][key]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=350[ducked]',
-      '[voice][ducked]amix=inputs=2:duration=first:normalize=0[a]'
+      `[1:a]volume=${(scored ? channel.scoreVolume ?? 0.85 : channel.musicVolume ?? 0.45).toFixed(2)},atrim=0:${end.toFixed(3)},afade=t=out:st=${Math.max(0, end - 1.5).toFixed(3)}:d=1.5[bed]`,
+      '[bed][key]sidechaincompress=threshold=' + (scored ? '0.06:ratio=3' : '0.04:ratio=5') + ':attack=15:release=350[ducked]',
+      '[voice][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.94:level=0[a]'
     ].join(';');
     await run(ffmpeg, ['-v', 'error', '-y', '-i', joined, '-stream_loop', '-1', '-i', music,
       '-filter_complex', mix, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100',

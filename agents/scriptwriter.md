@@ -26,7 +26,14 @@ Rules:
 - Pick `voiceStyle`: `"natural"` (a realistic human-sounding narrator) for facts, safety, news and how-tos; `"cartoon"` (a higher, playful character voice) for funny, light or "weird fact" topics. Write cartoon scripts with more energy and exclamations. Log the style in `history.json` so the Analyst can compare which one gets more views.
 - Kael aura stories (series/kael.md) use `"voiceStyle": "aura"` (deep, slow storyteller) and `"music"`: `"aura-silent-storm"` or `"aura-cold-steps"`. Leave `music` out for tech Shorts unless a calm bed fits. Only tracks in studio/music (our own, made by studio/make-music.sh) may be used.
 
-## Realistic moving pictures (best look: use it whenever a realistic picture exists)
+## Kael Shorts are short films, not comics
+
+- Use real moving clips (`"footage": "....mp4"`) wherever they exist: the owner wants people who move, gesture and show feelings. The opening and the reveal come first. `kael-unmasked.mp4` (in series/) shows Kael pulling off his scarf and walking at the viewer: a strong reveal. Use it in at most one Short a week.
+- `"music": "score"` composes this Short its own film music. Put `"reveal": true` on the reveal scene: the music goes silent, then drops exactly there, and the camera jolts.
+- `"hold": 1.5` keeps a shot on screen that many seconds after the words end. Use it on the first shot, the reveal and the last shot. Fewer words, longer looks.
+- Write it as a story with a beginning, a threat and a reveal. Film subtitles, colours and black bars are added by themselves.
+
+## Realistic moving pictures (when there is no clip for a scene)
 
 A scene can use a realistic picture, and our code makes it move (studio/animate.py):
 
@@ -35,6 +42,7 @@ A scene can use a realistic picture, and our code makes it move (studio/animate.
 - `move`: push, pull, left, right or rise. `weather`: snow, rain, embers, dust or none. `mist` and `wind`: 0 to 1.
 - `crop` cuts a closer shot out of the picture: [across, down, size], 0 to 1. For `kael-ref.png`, [0.52, 0.19, 0.4] is his eyes and [0.42, 0.36, 0.62] is the sword and scarf.
 - Change the shot, move or weather in every scene, and never show the same crop twice in a row.
+- **Kael stories have their own pictures in `series/shots/`**, one per scene: story 3, scene 1 is `"footage": "cards-1.jpg"`. Look at each picture before using it. If one is missing or looks wrong (bad hands, wrong face, readable gibberish), use a crop of `kael-ref.png` or drawn `art` for that scene instead. Never wait for a picture.
 - Use at most 3 scenes from the same picture in one Short; give the other scenes drawn `art`.
 
 ## Scene art (every other scene gets drawn artwork, never a plain screen)
