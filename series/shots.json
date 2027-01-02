@@ -1,0 +1,35 @@
+{
+  "about": "Realistic pictures for the Kael stories. Add a shot here and push: GitHub makes series/shots/<name>.jpg by itself (.github/workflows/pictures.yml).",
+  "kael": "The same man as in the reference image: late 20s, short messy ash-black hair, calm grey eyes, dark red knitted scarf covering his mouth and nose, long worn charcoal wool coat with a high collar.",
+  "style": "Photorealistic cinematic film still, natural skin and fabric texture, low-key candlelight with cold blue moonlight, shallow depth of field, 35mm film grain, vertical composition, lower third dark and simple.",
+  "shots": [
+    {
+      "name": "cards-1",
+      "kael": true,
+      "prompt": "He sits perfectly still at a worn wooden table in a dim candle-lit tavern, five playing cards lying face down in front of him, looking straight at the viewer. Medium shot, eye level."
+    },
+    {
+      "name": "cards-2",
+      "prompt": "A sly old harbor gambler with a grey beard, a brimmed hat and a worn leather waistcoat smirks while bending the corner of a playing card with his thumbnail, close-up across a tavern table, lantern light, smoke in the air."
+    },
+    {
+      "name": "cards-3",
+      "kael": true,
+      "prompt": "Close-up of five playing cards lying face down and untouched on a scratched wooden table, his still hand resting beside them with one plain silver ring on the thumb, his figure soft and out of focus behind. A candle flickers."
+    },
+    {
+      "name": "cards-4",
+      "kael": true,
+      "prompt": "He sits calmly behind a huge pile of gold coins on a tavern table while a crowd of astonished sailors leans in around him in the shadows. Wide shot, low angle."
+    },
+    {
+      "name": "cards-5",
+      "prompt": "The old harbor gambler with a grey beard and brimmed hat leans over the tavern table, sweating and wide-eyed, both trembling hands flat on the wood between scattered cards, lit from below by one candle. Close-up."
+    },
+    {
+      "name": "cards-6",
+      "kael": true,
+      "prompt": "Extreme close-up of his calm grey eyes above the dark red scarf, two tiny candle flames reflected in them, the tavern dark behind him."
+    }
+  ]
+}

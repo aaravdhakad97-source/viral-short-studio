@@ -1,0 +1,77 @@
+# Makes the realistic pictures listed in series/shots.json with a free, open model. No account, key or AI service needed.
+name: Pictures
+on:
+  push:
+    branches: [main, claude/pictures]
+    paths: [series/shots.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pictures-${{ github.ref }}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        run: |
+          names="$(python3 studio/paint.py missing)"
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+          echo "To make: $names"
+      - if: steps.list.outputs.names != '[]'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/viral-shorts-models
+          key: models-${{ hashFiles('studio/models.lock') }}
+      - if: steps.list.outputs.names != '[]'
+        run: python3 studio/paint.py setup
+  make:
+    needs: plan
+    if: needs.plan.outputs.names != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        name: ${{ fromJSON(needs.plan.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/viral-shorts-models
+          key: models-${{ hashFiles('studio/models.lock') }}
+      - run: pip install -q --break-system-packages numpy pillow onnxruntime
+      - run: python3 studio/paint.py make "$NAME"
+        env:
+          NAME: ${{ matrix.name }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shot-${{ matrix.name }}
+          path: series/shots/${{ matrix.name }}*
+          retention-days: 3
+  save:
+    needs: make
+    if: ${{ !cancelled() && needs.make.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shot-*
+          path: series/shots
+          merge-multiple: true
+      - run: |
+          git config user.name "Viral Shorts Studio"
+          git config user.email "studio@users.noreply.github.com"
+          git add series/shots
+          git diff --cached --quiet && { echo "No new pictures"; exit 0; }
+          git commit -qm "New realistic pictures"
+          for try in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
