@@ -90,3 +90,14 @@ test('film subtitles keep phrases together and fit the screen', () => {
   assert.equal(chunks.join(' '), 'The champion drew his sword in front of the whole court, and smiled.');
   assert.ok(chunks.length <= 4 && chunks.every(c => c.length <= 28));
 });
+
+test('cuts from longer footage are checked', () => {
+  const rest = [scene('Two.'), scene('Three.')];
+  const plan = (cut, extra = {}) => ({ title: 'ok', scenes: [{ show: 'A', say: 'One.', footage: 'fog-road.mp4', cut, ...extra }, ...rest] });
+  assert.equal(validatePlan(plan({ from: 4, zoom: 1.4, x: 0.6, y: 0.4 }, { reveal: 2.5 })).scenes[0].reveal, 2.5);
+  assert.throws(() => validatePlan(plan({ from: -1 })), /from/);
+  assert.throws(() => validatePlan(plan({ zoom: 9 })), /zoom/);
+  assert.throws(() => validatePlan(plan({ x: 2 })), /cut.x/);
+  assert.throws(() => validatePlan(plan({ light: 5 })), /cut.light/);
+  assert.throws(() => validatePlan({ title: 'ok', tone: 'pink', scenes: [scene('One.'), ...rest] }), /tone/);
+});

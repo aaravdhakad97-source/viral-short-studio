@@ -25,7 +25,8 @@ Episode id format: `YYYY-MM-DD-short-slug` (lowercase, hyphens, no spaces).
 - Publish only to the account in `channel.json` (`uplikaAccountId`).
 - If `autoPublish` is false, upload as **private** and tell the owner it's waiting for their OK. If it is true, use `privacy` from `channel.json`.
 - Never more than `videosPerDay` uploads in a day. Never re-post the same topic within 30 days (check history).
-- Every video is original: our own script, our own visuals. No re-uploads, no clips or audio from other creators, no copyrighted characters or logos, no music we don't have rights to.
+- Every video is original: our own script, voice, music and editing. No re-uploads, no clips or audio from other creators, no copyrighted characters or logos, no music we don't have rights to.
+- **Exception, approved by the owner on 2027-01-02:** real filmed stock footage whose licence allows commercial use and editing (such as the Pexels licence). Only clips listed in `footage/sources.json` with their page link. Never show a recognisable person in a bad light: for Kael use figures whose face can't be seen. Always cut, grade and retell: never post a stock clip as it is. Shorts that also use AI-made footage still get the AI label.
 - Facts must be true and general enough to stay true. Skip any claim we can't check; never invent numbers, prices, dates or quotes.
 - Mark videos as AI-assisted (`aiGenerated: true` on the upload).
 - No content made for kids, no medical, legal or financial advice, no politics, no people's private details, nothing hateful or dangerous.

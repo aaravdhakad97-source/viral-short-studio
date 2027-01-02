@@ -19,15 +19,26 @@ export function validatePlan(plan) {
       if (motion.weather && !['snow', 'embers', 'rain', 'dust', 'none'].includes(motion.weather)) fail(`scene ${i + 1}: unknown weather.`);
       if (motion.crop && !(Array.isArray(motion.crop) && motion.crop.length === 3 && motion.crop.every(n => n >= 0 && n <= 1))) fail(`scene ${i + 1}: crop is three numbers from 0 to 1.`);
     }
+    const cut = s?.cut ?? null;
+    if (cut !== null) {
+      if (!footage || typeof cut !== 'object' || Array.isArray(cut)) fail(`scene ${i + 1}: cut needs footage and must be an object.`);
+      if (!Number.isFinite(cut.from ?? 0) || (cut.from ?? 0) < 0) fail(`scene ${i + 1}: cut.from is a start time in seconds.`);
+      if (!((cut.zoom ?? 1) >= 1 && (cut.zoom ?? 1) <= 2.5)) fail(`scene ${i + 1}: cut.zoom is 1 to 2.5.`);
+      if (!((cut.light ?? 1) >= 0.7 && (cut.light ?? 1) <= 2)) fail(`scene ${i + 1}: cut.light is 0.7 to 2 (1 = as filmed).`);
+      if (![cut.x ?? 0.5, cut.y ?? 0.5].every(n => n >= 0 && n <= 1)) fail(`scene ${i + 1}: cut.x and cut.y are 0 to 1.`);
+    }
+    const reveal = s?.reveal ?? false;
+    if (typeof reveal !== 'boolean' && !(Number.isFinite(reveal) && reveal >= 0 && reveal <= 10)) fail(`scene ${i + 1}: reveal is true, or the second in the scene when the music drops.`);
     const hold = s?.hold ?? 0;
     if (typeof hold !== 'number' || !(hold >= 0 && hold <= 4)) fail(`scene ${i + 1}: hold is 0 to 4 seconds.`);
-    return { say, show, ...(hold ? { hold } : {}), ...(s?.reveal ? { reveal: true } : {}), ...(motion ? { motion } : {}), ...(s?.art ? { art: s.art } : {}), ...(footage ? { footage } : {}) };
+    return { say, show, ...(hold ? { hold } : {}), ...(reveal !== false ? { reveal } : {}), ...(cut ? { cut } : {}), ...(motion ? { motion } : {}), ...(s?.art ? { art: s.art } : {}), ...(footage ? { footage } : {}) };
   });
   const words = scenes.reduce((n, s) => n + s.say.split(' ').length, 0);
   if (words > 170) fail(`the narration has ${words} words; keep it under 170 so the Short stays under a minute.`);
   const music = plan.music ?? null;
   if (music !== null && !/^[a-z0-9-]+$/.test(String(music))) fail('music must be a track name from studio/music, like "aura-cold-steps", or "score" for its own film music, or left out.');
   const look = plan.look ?? 'tech';
+  if (!['film', 'night'].includes(plan.tone ?? 'film')) fail('tone must be "film" or "night" (almost black and white).');
   if (!['tech', 'kael'].includes(look)) fail('look must be "tech" or "kael".');
   for (const s of scenes) if (s.art != null && (typeof s.art !== 'object' || Array.isArray(s.art))) fail('a scene\'s art must be an object, like {"icon": "phone"}.');
   const voiceStyle = plan.voiceStyle ?? 'natural';

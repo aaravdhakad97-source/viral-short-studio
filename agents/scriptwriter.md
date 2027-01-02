@@ -31,6 +31,8 @@ Rules:
 - Use real moving clips (`"footage": "....mp4"`) wherever they exist: the owner wants people who move, gesture and show feelings. The opening and the reveal come first. `kael-unmasked.mp4` (in series/) shows Kael pulling off his scarf and walking at the viewer: a strong reveal. Use it in at most one Short a week.
 - `"music": "score"` composes this Short its own film music. Put `"reveal": true` on the reveal scene: the music goes silent, then drops exactly there, and the camera jolts.
 - `"hold": 1.5` keeps a shot on screen that many seconds after the words end. Use it on the first shot, the reveal and the last shot. Fewer words, longer looks.
+- **Real filmed clips** are listed in `footage/sources.json` with what each one shows. Use one only if its file is really in `footage/`. Take short pieces: `"footage": "fog-road.mp4", "cut": { "from": 9, "zoom": 1.6, "x": 0.55, "y": 0.35, "light": 1 }` (`from` = start second, `zoom` 1 to 2.5 for a close-up, `x`/`y` = where to look, 0 to 1, `light` 1.5 for dark clips). Never use the same piece twice in a row, and aim for 8 to 10 shots.
+- `"tone": "night"` on the plan makes everything almost black and white, so filmed clips and AI clips look like one film. `"reveal": 3.7` drops the music that many seconds into the scene, so it can land on the exact movement.
 - Write it as a story with a beginning, a threat and a reveal. Film subtitles, colours and black bars are added by themselves.
 
 ## Realistic moving pictures (when there is no clip for a scene)

@@ -1,0 +1,116 @@
+{
+ "title": "Never call out to this man",
+ "look": "kael",
+ "tone": "night",
+ "voiceStyle": "aura",
+ "music": "score",
+ "scenes": [
+  {
+   "show": "Never",
+   "say": "Never call out to this man.",
+   "hold": 0.7,
+   "footage": "fog-road.mp4",
+   "cut": {
+    "from": 1.2
+   }
+  },
+  {
+   "show": "Same hour",
+   "say": "Every night, at the same hour, he walks alone.",
+   "footage": "night-walk.mp4",
+   "cut": {
+    "from": 5.2,
+    "zoom": 1.7,
+    "x": 0.55,
+    "y": 0.42,
+    "light": 1.6
+   }
+  },
+  {
+   "show": "Nobody",
+   "say": "Nobody knows his past.",
+   "footage": "fog-road.mp4",
+   "cut": {
+    "from": 9,
+    "zoom": 1.6,
+    "x": 0.55,
+    "y": 0.35
+   }
+  },
+  {
+   "show": "Stranger",
+   "say": "One night, a stranger shouted at him.",
+   "hold": 0.3,
+   "footage": "street-light.mp4",
+   "cut": {
+    "from": 0.4,
+    "light": 1.5
+   }
+  },
+  {
+   "show": "Stopped",
+   "say": "He stopped.",
+   "hold": 1.1,
+   "footage": "train-tracks.mp4",
+   "cut": {
+    "from": 0.5,
+    "light": 1.6
+   }
+  },
+  {
+   "show": "No word",
+   "say": "He didn't say a word.",
+   "hold": 0.5,
+   "footage": "train-tracks.mp4",
+   "cut": {
+    "from": 5,
+    "zoom": 1.7,
+    "x": 0.42,
+    "y": 0.85,
+    "light": 1.6
+   }
+  },
+  {
+   "show": "Silent",
+   "say": "The street went silent.",
+   "hold": 0.3,
+   "footage": "street-light.mp4",
+   "cut": {
+    "from": 5.5,
+    "zoom": 1.8,
+    "x": 0.5,
+    "y": 0.8,
+    "light": 1.5
+   }
+  },
+  {
+   "show": "Scarf",
+   "say": "Then, he took off his scarf.",
+   "hold": 4.0,
+   "reveal": 3.7,
+   "footage": "kael-unmasked.mp4"
+  },
+  {
+   "show": "Road",
+   "say": "Now, nobody shouts on this road.",
+   "hold": 0.4,
+   "footage": "night-walk.mp4",
+   "cut": {
+    "from": 1,
+    "zoom": 1.3,
+    "x": 0.2,
+    "y": 0.45,
+    "light": 1.6
+   }
+  },
+  {
+   "show": "Kael",
+   "say": "They call him Kael.",
+   "hold": 2.2,
+   "footage": "fog-road.mp4",
+   "cut": {
+    "from": 13
+   }
+  }
+ ]
+}

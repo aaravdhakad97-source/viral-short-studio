@@ -1,0 +1,22 @@
+{
+  "licence": "https://www.pexels.com/license/ (free for commercial use, editing allowed, no credit needed; recognisable people not in a bad light)",
+  "clips": {
+    "night-walk.mp4": {
+      "page": "https://www.pexels.com/video/silhouette-of-a-hooded-person-walking-at-night-11349329/",
+      "by": "Åke Wall",
+      "shows": "hooded figure walks from far left towards the camera past a lit building, black and white"
+    },
+    "fog-road.mp4": {
+      "page": "https://www.pexels.com/video/a-man-walking-along-an-empty-road-on-a-foggy-night-15019286/",
+      "shows": "man walks away down a foggy road, black and white; close at 0 s, tiny at 19 s"
+    },
+    "street-light.mp4": {
+      "page": "https://www.pexels.com/video/a-man-standing-in-the-middle-of-a-street-at-night-19157961/",
+      "shows": "man stands still with a long shadow under a green street light; ends in black, use 0 to 11 s"
+    },
+    "train-tracks.mp4": {
+      "page": "https://www.pexels.com/video/mysterious-hooded-figure-in-urban-train-setting-30275902/",
+      "shows": "hooded figure from behind at old train tracks, a train passes, he turns his head slightly"
+    }
+  }
+}
