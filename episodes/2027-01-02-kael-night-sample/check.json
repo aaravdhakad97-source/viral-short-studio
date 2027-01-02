@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "problems": [],
+  "notes": [
+    "Uses 4 Pexels clips, cut and graded, under the owner's stock footage exception of 2027-01-02.",
+    "One AI-made realistic scene: upload with containsSyntheticMedia true.",
+    "Checked from still frames and sound level, not by ear."
+  ],
+  "checkedAt": "2027-01-02"
+}
