@@ -8,9 +8,9 @@
   "format": "vertical YouTube Shorts, 30 to 55 seconds",
   "videosPerDay": 3,
   "postingTimesLocal": [
-    "06:30",
+    "13:45",
     "14:30",
-    "22:30"
+    "16:30"
   ],
   "timezone": "Asia/Kolkata",
   "privacy": "public",
