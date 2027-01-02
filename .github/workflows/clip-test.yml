@@ -1,0 +1,25 @@
+# One-off test: can GitHub's free machines make real video clips? Removed after the test.
+name: Clip test
+on:
+  push:
+    branches: [claude/pictures]
+    paths: [.github/workflows/clip-test.yml]
+permissions:
+  contents: read
+jobs:
+  clip:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; free -g | head -2; nproc
+      - run: >
+          python3 studio/paint.py clip series/kael-ref.png walk.mp4
+          "The man walks slowly and steadily towards the camera along the misty road, his long dark coat and dark red scarf
+          swaying in the wind, his calm eyes fixed on the viewer. Snow falls, fog drifts behind him. The camera moves slowly
+          backwards in front of him. Cinematic, photorealistic, natural motion."
+      - uses: actions/upload-artifact@v7
+        with:
+          name: clip-walk
+          path: walk.mp4
+          retention-days: 3

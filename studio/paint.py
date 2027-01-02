@@ -2,6 +2,7 @@
 
   python3 studio/paint.py setup                              download the program and models once (about 5 GB, checked)
   python3 studio/paint.py shot OUT.png "prompt" [REF.png]    make one 9:16 picture; REF keeps a character the same
+  python3 studio/paint.py clip IN.png OUT.mp4 "what moves"     real movement with an open video model (about 10 GB, slow)
   python3 studio/paint.py depth IN.png OUT.png               how near each part is (white = near), used by animate.py
 
   python3 studio/paint.py missing                            names in series/shots.json that have no picture yet (JSON)
@@ -32,9 +33,19 @@ FILES = {
                'd4ea6a1a1e3d98ae55efb136ea62c1e86406547896766fc14dd75cc75e9393dd'),
 }
 
+# The video model (FastWan 2.2 5B, Apache 2.0): only downloaded when a clip is made.
+CLIP_FILES = {
+    'fastwan.gguf': (HF + 'Green-Sky/FastWan2.2-TI2V-5B-FullAttn-GGUF/resolve/main/FastWan2.2-TI2V-5B-q8_0.gguf',
+                     'b62f50ff87c4dfa2910c6883d45015e05b709366581698b302e259e7f25c9208'),
+    'umt5.gguf': (HF + 'city96/umt5-xxl-encoder-gguf/resolve/main/umt5-xxl-encoder-Q4_K_M.gguf',
+                  '17cf97a5bbbc60a646d6105b832b6f657ce904a8a1ad970e4b59df0c67584a40'),
+    'wanvae.safetensors': (HF + 'Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors',
+                           'e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156'),
+}
+
 
 def fetch(name):
-    url, want = FILES[name]
+    url, want = {**FILES, **CLIP_FILES}[name]
     path = HOME / name
     if path.exists():
         return path
@@ -50,10 +61,10 @@ def fetch(name):
     return path
 
 
-def setup():
+def setup(names=tuple(FILES)):
     HOME.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(5) as pool:
-        list(pool.map(fetch, FILES))
+        list(pool.map(fetch, names))
     if not program():
         with zipfile.ZipFile(HOME / 'sd.zip') as z:
             z.extractall(HOME / 'sd')
@@ -78,6 +89,22 @@ def shot(out, prompt, ref=None, width=720, height=1280, seed=7):
     done = subprocess.run(cmd, env=env, capture_output=True, text=True)
     if done.returncode or not Path(out).exists():
         raise SystemExit('Picture failed:\n' + '\n'.join((done.stdout + done.stderr).splitlines()[-15:]))
+
+
+def clip(src, out, prompt, frames=49, width=480, height=832, seed=7):
+    """Real movement: the picture becomes the first frame of a short video made by the open video model."""
+    exe = setup(('sd.zip', *CLIP_FILES))
+    raw = Path(out).with_suffix('.avi')
+    cmd = [str(exe), '-M', 'vid_gen', '--diffusion-model', str(HOME / 'fastwan.gguf'), '--vae', str(HOME / 'wanvae.safetensors'),
+           '--t5xxl', str(HOME / 'umt5.gguf'), '-i', str(src), '-p', prompt, '--sampling-method', 'lcm', '--steps', '3',
+           '--cfg-scale', '1', '--sigmas', '1,0.757,0.522,0', '-W', str(width), '-H', str(height),
+           '--video-frames', str(frames), '--fps', '24', '--vae-tiling', '--vae-tile-size', '256x256',
+           '--flash-attn', 'off,diffusion=on', '-t', str(os.cpu_count() or 4), '-s', str(seed), '-o', str(raw)]
+    env = dict(os.environ, LD_LIBRARY_PATH=f"{exe.parent}:{os.environ.get('LD_LIBRARY_PATH', '')}")
+    subprocess.run(cmd, env=env, check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-an', '-c:v', 'libx264', '-crf', '14',
+                    '-pix_fmt', 'yuv420p', str(out)], check=True)
+    raw.unlink()
 
 
 def depth(src, out):
@@ -128,7 +155,7 @@ def make(name):
 
 if __name__ == '__main__':
     start, (job, *args) = time.time(), sys.argv[1:] or ['']
-    jobs = {'setup': setup, 'shot': shot, 'depth': depth, 'missing': missing, 'make': make}
+    jobs = {'setup': setup, 'shot': shot, 'depth': depth, 'clip': clip, 'missing': missing, 'make': make}
     if job not in jobs:
         raise SystemExit(__doc__)
     jobs[job](*args)
