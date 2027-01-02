@@ -26,7 +26,18 @@ Rules:
 - Pick `voiceStyle`: `"natural"` (a realistic human-sounding narrator) for facts, safety, news and how-tos; `"cartoon"` (a higher, playful character voice) for funny, light or "weird fact" topics. Write cartoon scripts with more energy and exclamations. Log the style in `history.json` so the Analyst can compare which one gets more views.
 - Kael aura stories (series/kael.md) use `"voiceStyle": "aura"` (deep, slow storyteller) and `"music"`: `"aura-silent-storm"` or `"aura-cold-steps"`. Leave `music` out for tech Shorts unless a calm bed fits. Only tracks in studio/music (our own, made by studio/make-music.sh) may be used.
 
-## Scene art (every scene gets drawn artwork, never a plain screen)
+## Realistic moving pictures (best look: use it whenever a realistic picture exists)
+
+A scene can use a realistic picture, and our code makes it move (studio/animate.py):
+
+`"footage": "kael-ref.png", "motion": { "move": "push", "weather": "snow", "mist": 0.6, "wind": 0.8, "crop": [0.52, 0.19, 0.4] }`
+
+- `move`: push, pull, left, right or rise. `weather`: snow, rain, embers, dust or none. `mist` and `wind`: 0 to 1.
+- `crop` cuts a closer shot out of the picture: [across, down, size], 0 to 1. For `kael-ref.png`, [0.52, 0.19, 0.4] is his eyes and [0.42, 0.36, 0.62] is the sword and scarf.
+- Change the shot, move or weather in every scene, and never show the same crop twice in a row.
+- Use at most 3 scenes from the same picture in one Short; give the other scenes drawn `art`.
+
+## Scene art (every other scene gets drawn artwork, never a plain screen)
 
 Set `"look"`: `"tech"` for tech Shorts, `"kael"` for Kael stories. Give every scene an `"art"` object that matches what the narrator says in it:
 

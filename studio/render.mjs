@@ -83,7 +83,7 @@ function sceneFilter({ index, heading, chunks, total, offset, length, art, look,
     parts.push(footage.video
       ? `[0]setpts=${footage.slow.toFixed(4)}*(PTS-STARTPTS),framerate=fps=${FPS},${fill(W, H)},setsar=1,tpad=stop_mode=clone:stop_duration=${length.toFixed(3)},format=yuv420p[cam]`
       : `[0]${fill(1620, 2880)},zoompan=z='min(1.0+0.0009*on,1.3)':x='iw/2-(iw/zoom/2)':y='ih*0.36-(ih/zoom*0.36)':d=${frames}:s=${W}x${H}:fps=${FPS},format=yuv420p[cam]`);
-    parts.push(art ? `[cam][3]overlay=x=0:y='-mod(t*55,${H})':shortest=1:format=yuv420,noise=alls=4:allf=t[bg0]` : `[cam]null[bg0]`);
+    parts.push(art && !footage.animated ? `[cam][3]overlay=x=0:y='-mod(t*55,${H})':shortest=1:format=yuv420,noise=alls=4:allf=t[bg0]` : `[cam]null[bg0]`);
     parts.push(`[bg0][1]overlay=x='-W+W*(${offset.toFixed(3)}+t)/${total.toFixed(3)}':y=${H - 12}:eval=frame[bg]`);
   } else if (art) {
     const zoom = index % 2 ? `max(1.0,1.16-0.0007*on)` : `min(1.0+0.0008*on,1.3)`;
@@ -132,6 +132,21 @@ async function drawArt(plan, work) {
   }
 }
 
+// Bring a realistic picture to life with our own code: depth, camera, wind, mist and weather. Null if Python or OpenCV is missing.
+async function animate(still, motion, length, work, i) {
+  const moving = join(work, `moving-${i}.mp4`);
+  const depth = still.replace(/\.\w+$/, '-depth.png');
+  try {
+    await run(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
+      [join(root, 'studio', 'animate.py'), still, moving, length.toFixed(3), JSON.stringify({ seed: i + 1, ...motion }), ...(existsSync(depth) ? [depth] : [])],
+      { timeout: 600000, env: { ...process.env, FFMPEG: ffmpeg } });
+    return moving;
+  } catch (e) {
+    console.error(`Scene ${i + 1}: animation failed, using a slow zoom: ` + (e.stderr || e.message).toString().trim().split('\n').pop());
+    return null;
+  }
+}
+
 // A scene's own clip or photo: a plain file name in the episode folder, or in series/ for reusable character pictures.
 async function findFootage(scene, dir, length) {
   if (!scene.footage) return null;
@@ -171,6 +186,13 @@ export async function render(id) {
   if (total > channel.maxSeconds) throw new Error(`The narration runs ${total.toFixed(1)} s; the limit is ${channel.maxSeconds} s. Shorten the script.`);
 
   const art = await drawArt(plan, work);
+  const jobsAtOnce = Number(process.env.STUDIO_JOBS_AT_ONCE) || 3;
+  const shots = [];
+  await pool(scenes.map((scene, i) => async () => {
+    const shot = await findFootage(scene, dir, scene.voice + 0.25);
+    const moving = shot && !shot.video ? await animate(shot.file, scene.motion || {}, scene.voice + 0.25, work, i) : null;
+    shots[i] = moving ? { file: moving, video: true, slow: 1, animated: true } : shot;
+  }), jobsAtOnce);
   let offset = 0;
   const clips = [], jobs = [];
   for (const [i, scene] of scenes.entries()) {
@@ -181,7 +203,7 @@ export async function render(id) {
     for (const [k, line] of lines.entries()) await writeFile(join(sceneDir, `head-${k}.txt`), line);
     const chunks = timeChunks(chunkWords(scene.say), scene.voice);
     for (const [k, chunk] of chunks.entries()) await writeFile(join(sceneDir, `cap-${k}.txt`), chunk.text);
-    const footage = await findFootage(scene, dir, length);
+    const footage = shots[i];
     await writeFile(join(sceneDir, 'filter.txt'), sceneFilter({ index: i, heading: scene.show, chunks, total, offset, length, art, look: plan.look, footage }));
     const [c0, c1] = PALETTES[(plan.paletteStart + i) % PALETTES.length];
     const clip = join(work, `scene-${i}.mp4`);
@@ -198,7 +220,7 @@ export async function render(id) {
     clips.push(clip);
     offset += length;
   }
-  await pool(jobs, Number(process.env.STUDIO_JOBS_AT_ONCE) || 3);
+  await pool(jobs, jobsAtOnce);
 
   await writeFile(join(work, 'clips.txt'), clips.map(c => `file '${c.replace(/\\/g, '/')}'`).join('\n'));
   const out = join(dir, 'short.mp4');

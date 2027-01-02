@@ -12,7 +12,14 @@ export function validatePlan(plan) {
     if (!show || show.length > 48) fail(`scene ${i + 1} needs on-screen text of 1 to 48 characters.`);
     const footage = s?.footage ?? null;
     if (footage !== null && !/^[\w-]+\.(mp4|webm|mov|png|jpe?g|webp)$/i.test(String(footage))) fail(`scene ${i + 1}: footage must be a plain file name, like "shot-1.mp4".`);
-    return { say, show, ...(s?.art ? { art: s.art } : {}), ...(footage ? { footage } : {}) };
+    const motion = s?.motion ?? null;
+    if (motion !== null) {
+      if (!footage || typeof motion !== 'object' || Array.isArray(motion)) fail(`scene ${i + 1}: motion needs footage and must be an object.`);
+      if (motion.move && !['push', 'pull', 'left', 'right', 'rise'].includes(motion.move)) fail(`scene ${i + 1}: unknown move.`);
+      if (motion.weather && !['snow', 'embers', 'rain', 'dust', 'none'].includes(motion.weather)) fail(`scene ${i + 1}: unknown weather.`);
+      if (motion.crop && !(Array.isArray(motion.crop) && motion.crop.length === 3 && motion.crop.every(n => n >= 0 && n <= 1))) fail(`scene ${i + 1}: crop is three numbers from 0 to 1.`);
+    }
+    return { say, show, ...(motion ? { motion } : {}), ...(s?.art ? { art: s.art } : {}), ...(footage ? { footage } : {}) };
   });
   const words = scenes.reduce((n, s) => n + s.say.split(' ').length, 0);
   if (words > 170) fail(`the narration has ${words} words; keep it under 170 so the Short stays under a minute.`);

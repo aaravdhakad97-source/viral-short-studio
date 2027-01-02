@@ -16,6 +16,8 @@ ffmpeg -hide_banner -filters 2>/dev/null | grep drawtext >/dev/null || { echo "T
 python3 -c "import piper" 2>/dev/null || pip install -q piper-tts || pip install -q --break-system-packages piper-tts
 # Pillow draws the scene artwork (studio/art.py)
 python3 -c "import PIL" 2>/dev/null || pip install -q pillow || pip install -q --break-system-packages pillow
+# OpenCV moves realistic pictures (studio/animate.py)
+python3 -c "import cv2" 2>/dev/null || pip install -q opencv-python-headless numpy || pip install -q --break-system-packages opencv-python-headless numpy || echo "OpenCV is missing: pictures will only zoom"
 
 VOICE="$(node -e "console.log(require('./channel.json').piperVoice || 'en_US-libritts_r-medium')")"
 mkdir -p studio/voices

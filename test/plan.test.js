@@ -65,3 +65,13 @@ test('footage is a plain file name and passes through', () => {
   assert.equal(validatePlan({ title: 'ok', scenes: [{ show: 'A', say: 'One.', footage: 'shot-1.mp4' }, ...rest] }).scenes[0].footage, 'shot-1.mp4');
   assert.throws(() => validatePlan({ title: 'ok', scenes: [{ show: 'A', say: 'One.', footage: '../x.mp4' }, ...rest] }), /footage/);
 });
+
+test('motion is checked and needs footage', () => {
+  const rest = [scene('Two.'), scene('Three.')];
+  const plan = (motion, footage = 'kael-ref.png') => ({ title: 'ok', scenes: [{ show: 'A', say: 'One.', footage, motion }, ...rest] });
+  assert.deepEqual(validatePlan(plan({ move: 'push', weather: 'snow', crop: [0.5, 0.2, 0.5] })).scenes[0].motion.crop, [0.5, 0.2, 0.5]);
+  assert.throws(() => validatePlan(plan({ move: 'spin' })), /move/);
+  assert.throws(() => validatePlan(plan({ weather: 'frogs' })), /weather/);
+  assert.throws(() => validatePlan(plan({ crop: [0.5, 2] })), /crop/);
+  assert.throws(() => validatePlan(plan({ move: 'push' }, null)), /footage/);
+});
